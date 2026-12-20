@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="juma-cabinet-page" content="1"><title>Кабинет закупок</title>
+<script async src="https://telegram.org/js/telegram-web-app.js" onload="window.tgReady&&tgReady()"></script>
+<style>
+:root{--bg:#f3f6f6;--card:#fff;--tx:#17211f;--mut:#5f6f6c;--line:#dfe7e5;--ac:#0f766e;--acx:#fff;--ok:#166534;--okbg:#e6f5ec;--bad:#b91c1c;--badbg:#fdecec;--warn:#8a5a00;--warnbg:#fff3cd;--chip:#e9f0ef;--tile:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#121716;--card:#1c2423;--tx:#e8efed;--mut:#9bb0ac;--line:#2d3a38;--ac:#2dd4bf;--acx:#06201c;--ok:#4ade80;--okbg:#14301f;--bad:#f87171;--badbg:#3a1b1b;--warn:#fbbf24;--warnbg:#3a2e12;--chip:#27312f;--tile:#1c2423}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.35 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 12px 6px;border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:8px}
+h1{font-size:19px;margin:0;flex:1}
+h2{font-size:16px;margin:0 0 6px}
+input[type=search],input[type=text],input[type=date],input[type=number]{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--tx);min-height:46px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:0;border-radius:999px;padding:9px 13px;background:var(--chip);color:var(--tx);font:inherit;font-size:14px;min-height:40px}
+.chip.on{background:var(--ac);color:var(--acx)}
+.row2{display:flex;gap:8px;align-items:center;margin-top:6px}
+select{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);flex:1;min-height:46px;width:100%}
+.btn{font:inherit;border:0;border-radius:12px;padding:12px 14px;min-height:48px;background:var(--chip);color:var(--tx)}
+.btn.pri{background:var(--ac);color:var(--acx);font-weight:600}
+.btn.out{background:transparent;border:1.5px solid var(--ac);color:var(--ac);font-weight:600}
+.btn.sm{min-height:42px;padding:8px 12px;font-size:14px}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.45}
+.grp{margin:14px 12px 6px;font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.grp.o{color:var(--bad)}
+.card{background:var(--card);margin:8px 10px;border-radius:16px;border:1px solid var(--line);padding:12px}
+.card.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.card.err{border-color:var(--bad)}
+.card.risk{border-color:var(--bad);background:var(--badbg)}
+.card.warn{border-color:#e0b400;background:var(--warnbg)}
+.card.good{border-color:var(--ok);background:var(--okbg)}
+.r{display:flex;gap:10px}
+.cb{flex:0 0 34px;height:34px;margin-top:4px;border-radius:9px;border:2px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:22px;color:transparent;padding:0}
+.card.sel .cb{background:var(--ac);border-color:var(--ac);color:var(--acx)}
+.th{flex:0 0 52px;height:52px;border-radius:10px;background:var(--chip);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:11px;text-align:center}
+.th img{width:52px;height:52px;object-fit:cover;display:block;cursor:pointer}
+#zoom{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:12px;cursor:zoom-out}
+#zoom img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;background:#fff}
+#zoom .x{position:absolute;top:10px;right:12px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.inf{flex:1;min-width:0}
+.nm{font-weight:600;word-break:break-word}
+.meta{color:var(--mut);font-size:13px;margin-top:2px;word-break:break-word}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:12.5px;padding:3px 8px;border-radius:999px;background:var(--chip)}
+.tag.o,.tag.bad{background:var(--badbg);color:var(--bad)}.tag.stock,.tag.ok{background:var(--okbg);color:var(--ok)}.tag.orders,.tag.mixed,.tag.warn{background:var(--warnbg);color:var(--warn)}
+.qty{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.qty .q{display:flex;align-items:center;gap:6px}
+.qty button.pm{width:46px;height:46px;border-radius:12px;border:0;background:var(--chip);color:var(--tx);font-size:24px}
+.qty input{width:78px;text-align:center;font:inherit;font-size:19px;padding:9px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--tx)}
+.qty .of{color:var(--mut);font-size:14px}
+.qty .allb{margin-left:auto}
+.msg{font-size:13px;color:var(--bad);margin-top:4px}
+.adv{font-size:13.5px;margin-top:5px;line-height:1.35}.adv.info{color:var(--mut)}.adv.ok{color:var(--ok)}.adv.warn{color:var(--warn)}.adv.bad{color:var(--bad);font-weight:600}.advbox{margin-top:6px}
+.empty{text-align:center;color:var(--mut);padding:40px 20px}
+.bar{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));z-index:6;background:var(--card);border-top:1px solid var(--line);padding:10px 12px;display:flex;gap:10px;align-items:center}
+.bar .sum{flex:1;font-size:14px}.bar .sum b{font-size:16px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.nav button{flex:1;border:0;background:transparent;color:var(--mut);font:inherit;font-size:13.5px;font-weight:600;padding:8px 2px;min-height:76px}
+.nav button.on{color:var(--ac);font-weight:700}
+.nav .ic{display:inline-block;position:relative;font-size:28px;line-height:1.1;margin-bottom:2px}.nav .bdg{position:absolute;top:-4px;left:100%;margin-left:-6px;background:var(--bad);color:#fff;font-size:11.5px;font-weight:700;line-height:1;border-radius:9px;padding:3px 5px;min-width:18px;text-align:center}.nav button{white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pad{padding:12px}
+.box{border-radius:14px;padding:12px;margin:8px 10px}
+.pad .box{margin:8px 0}
+.box.ok{background:var(--okbg)}.box.bad{background:var(--badbg)}.box.warn{background:var(--warnbg)}.box.info{background:var(--chip)}
+.box h3{margin:0 0 6px;font-size:16px}
+.li{padding:6px 0;border-top:1px solid var(--line);font-size:14.5px}
+.li:first-of-type{border-top:0}
+details>summary{cursor:pointer;padding:8px 0;font-weight:600}
+.big{font-size:20px;font-weight:700;margin:6px 0}
+.sel-all{margin:8px 12px 0;font-size:13px;color:var(--mut)}
+.hide{display:none!important}
+button,[data-act],summary,select,label,input[type=checkbox],input[type=radio],input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer}
+button[disabled],button:disabled{cursor:not-allowed}
+.btn:not([disabled]):hover,.chip:hover,.nav button:hover{filter:brightness(.94)}
+.btn.pri:not([disabled]):hover{filter:brightness(1.12)}
+.tile:hover,.card .inf[data-act]:hover,.radio label:hover{filter:brightness(.97)}
+.btn:not([disabled]):active,.tile:active,.chip:active{transform:scale(.97)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.tile{background:var(--tile);border:1px solid var(--line);border-radius:18px;padding:16px 10px;text-align:center;font:inherit;color:var(--tx);min-height:120px}
+.tile .ic{font-size:30px;display:block}
+.tile b{display:block;font-size:17px;margin-top:6px}
+.tile span{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.tile.att{border-color:#e0b400}
+.lab{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.radio{display:flex;gap:8px;flex-wrap:wrap}
+.radio label{flex:1;min-width:90px;border:1.5px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center;background:var(--card)}
+.radio input{display:none}
+.radio input:checked+span{font-weight:700;color:var(--ac)}
+.radio label:has(input:checked){border-color:var(--ac);background:var(--okbg)}
+.ovl{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end}
+.sheet{background:var(--card);width:100%;border-radius:18px 18px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+.code{font-size:46px;letter-spacing:8px;font-weight:800;text-align:center;margin:14px 0;color:var(--ac)}
+.foot{color:var(--mut);font-size:12px;text-align:center;padding:14px}
+#busybar{position:fixed;top:0;left:0;right:0;height:4px;z-index:40;background:linear-gradient(90deg,transparent,var(--ac),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:bb 1s linear infinite;display:none}
+#busybar.on{display:block}
+.oldmark{color:var(--mut);font-size:12.5px;margin:0 0 6px 2px}
+@keyframes bb{from{background-position:-40% 0}to{background-position:140% 0}}
+.working{position:fixed;left:8px;right:8px;top:10px;z-index:41;margin:0;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.dist{border-radius:12px;background:var(--chip);padding:10px 12px;margin-top:10px;font-size:14.5px}
+.dist .l{padding:3px 0}
+</style>
+</head>
+<body>
+<div id="busybar"></div><div id="workmsg"></div><div id="app"></div>
+<script>
+var L = (function () {
+  function norm(s) { return String(s == null ? '' : s).toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); }
+  function fmtD(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? m[3] + '.' + m[2] + '.' + m[1] : ''; }
+  function shortD(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? m[3] + '.' + m[2] : '—'; }
+  function dayDiff(a, b) { return Math.round((Date.parse(a + 'T12:00:00Z') - Date.parse(b + 'T12:00:00Z')) / 86400000); }
+  function isoOk(s) { if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s || ''))) return false; var d = new Date(s + 'T12:00:00Z'); return !isNaN(d) && d.toISOString().slice(0, 10) === s; }
+  function fm(n) { n = Math.round(Number(n) || 0); return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸'; }
+  function tsD(ts) { return ts ? fmtD(new Date(Number(ts) + 5 * 3600e3).toISOString().slice(0, 10)) : ''; }
+  function tsT(ts) { if (!ts) return ''; var d = new Date(Number(ts) + 5 * 3600e3).toISOString(); return d.slice(8, 10) + '.' + d.slice(5, 7) + ' ' + d.slice(11, 16); }
+  var BUCKETS = [['all', 'Все'], ['o', 'Просрочено'], ['t', 'Сегодня'], ['m', 'Завтра'], ['l', 'Позже'], ['u', 'Дата неизвестна']];
+  function matchQ(r, q) {
+    var words = norm(q).split(' ').filter(Boolean); if (!words.length) return true;
+    var hay = norm([r.title || r.name, r.variant, r.name, r.article, r.sku, r.purchase_id, r.supplier].join(' '));
+    return words.every(function (w) { return hay.indexOf(w) >= 0; });
+  }
+  function filterRows(rows, f) {
+    return rows.filter(function (r) { return (!f.supplier || r.supplier === f.supplier) && matchQ(r, f.q) && (!f.bucket || f.bucket === 'all' || r.bucket === f.bucket); });
+  }
+  function counts(rows, f) {
+    var base = filterRows(rows, { supplier: f.supplier, q: f.q, bucket: 'all' }), c = { all: base.length, o: 0, t: 0, m: 0, l: 0, u: 0 };
+    base.forEach(function (r) { c[r.bucket]++; }); return c;
+  }
+  function qtyError(v, left) {
+    if (v === '' || v === null || v === undefined) return 'Введите количество';
+    if (typeof v === 'string' && !/^\d+$/.test(v.trim())) return 'Только целое число';
+    var n = Number(v); if (!(n >= 1)) return 'Минимум 1'; if (n > left) return 'Осталось получить только ' + left; return '';
+  }
+  function recvError(v) {
+    if (v === '' || v === null || v === undefined) return 'Введите количество';
+    if (typeof v === 'string' && !/^\d+$/.test(v.trim())) return 'Только целое число';
+    var n = Number(v); if (!(n >= 1)) return 'Минимум 1'; if (n > 100000) return 'Слишком много'; return '';
+  }
+  function extraOf(v, left) { var n = Number(v); return n > left ? n - left : 0; }
+  function totals(sel, byId) {
+    var ids = Object.keys(sel), pos = 0, pcs = 0, bad = 0, ex = 0, exPcs = 0;
+    ids.forEach(function (id) { var r = byId[id]; if (!r) return; pos++; var e = recvError(sel[id]); if (e) bad++; else { pcs += Number(sel[id]); var x = extraOf(sel[id], r.left); if (x) { ex++; exPcs += x; } } });
+    return { positions: pos, pieces: pcs, invalid: bad, extra: ex, extraPieces: exPcs };
+  }
+  function selectAllPlan(rows, f, sel) {
+    var vis = filterRows(rows, f), add = vis.filter(function (r) { return !(r.line_id in sel); });
+    return { visible: vis.length, add: add, addPieces: add.reduce(function (s, r) { return s + r.left; }, 0) };
+  }
+  function reconcile(sel, rows) {
+    var by = {}; rows.forEach(function (r) { by[r.line_id] = r; }); var dropped = [], capped = [], out = {};
+    Object.keys(sel).forEach(function (id) { var r = by[id]; if (!r) { dropped.push(id); return; } var n = Number(sel[id]); if (n > r.left) { capped.push(id); out[id] = r.left; } else out[id] = sel[id]; });
+    return { sel: out, dropped: dropped, capped: capped };
+  }
+  function bucketLabel(r, today) {
+    if (!r.eta) return 'дата неизвестна';
+    var d = dayDiff(today, r.eta);
+    if (r.bucket === 'o') return 'просрочено на ' + d + ' дн. (' + fmtD(r.eta) + ')';
+    if (r.bucket === 't') return 'сегодня'; if (r.bucket === 'm') return 'завтра'; return fmtD(r.eta);
+  }
+  function purposeLabel(p) { return p === 'orders' ? 'Под заказ' : p === 'mixed' ? 'Смешанное' : 'На склад'; }
+  function groupName(b) { return { o: 'Просрочено', t: 'Сегодня', m: 'Завтра', l: 'Позже', u: 'Дата неизвестна' }[b]; }
+  function newKey(prefix) { var a = ''; for (var i = 0; i < 18; i++) a += Math.floor(Math.random() * 36).toString(36); return (prefix || 'mb') + ':' + Date.now().toString(36) + a; }
+  function needMatch(it, q) {
+    var words = norm(q).split(' ').filter(Boolean); if (!words.length) return true;
+    var hay = norm([it.title, it.variant, it.name, it.article, it.sku].concat((it.orders || []).map(function (o) { return o.kaspi_order; })).join(' '));
+    return words.every(function (w) { return hay.indexOf(w) >= 0; });
+  }
+  function numErr(v, what, int) {
+    if (v === '' || v == null) return 'Введите ' + what;
+    if (!/^\d+([.,]\d+)?$/.test(String(v).trim())) return 'Только число';
+    var n = Number(String(v).replace(',', '.')); if (!(n > 0)) return 'Должно быть больше нуля';
+    if (int && n !== Math.floor(n)) return 'Только целое число'; if (n > 1e8) return 'Слишком много'; return '';
+  }
+  function dateErr(v, today, allowPast) { if (!v) return ''; if (!isoOk(v)) return 'Неверная дата'; if (!allowPast && v < today) return 'Дата уже прошла'; return ''; }
+  function addCheck(rows, common, today, supplierOk, tiers, now) {
+    var out = { positions: rows.length, pieces: 0, sum: 0, invalid: 0, errs: {}, general: [], profit: 0, profitRows: 0, loss: 0, low: 0 };
+    rows.forEach(function (r) {
+      var e = { qty: numErr(r.qty, 'количество', true), price: numErr(r.price, 'цену'), eta: dateErr(r.eta, today) };
+      if (!e.qty && !e.price) {
+        var q = Number(r.qty), p = Number(String(r.price).replace(',', '.'));
+        out.pieces += q; out.sum += q * p;
+        if (r.kx) { var adv = advise(r, tiers, q, p, now); if (adv.profit !== null || adv.total !== undefined) { out.profit += adv.total !== undefined ? adv.total : adv.profit * q; out.profitRows++; } if (adv.loss) { out.loss++; if (!r.ack) e.ack = 'Подтвердите закупку в убыток галочкой'; } else if (adv.low) out.low++; }
+      }
+      if (e.qty || e.price || e.eta || e.ack) { out.invalid++; out.errs[r.id] = e; }
+    });
+    if (!supplierOk) out.general.push('Укажите поставщика');
+    if (!rows.length) out.general.push('Добавьте хотя бы один товар');
+    var ce = dateErr(common.eta, today); if (ce) out.general.push(ce);
+    else if (!common.eta && !common.unknown && rows.some(function (r) { return !r.eta; })) out.general.push('Укажите общую дату или отметьте «Дата неизвестна»');
+    return out;
+  }
+  var TAX = 0.03, GREEN = 15, COVER = 21, FRESH_MS = 3 * 86400000, TIERS0 = [[0, 57], [1000, 173], [3000, 231], [5000, 927], [10000, 1507]];
+  function delivery(price, tiers) { tiers = tiers && tiers.length ? tiers : TIERS0; var d = tiers[0][1]; for (var i = 0; i < tiers.length; i++) { if (price >= tiers[i][0]) d = tiers[i][1]; } return d; }
+  function margin(price, buy, comm, pack, tiers) { var profit = price - price * comm - price * TAX - delivery(price, tiers) - pack - buy; return { profit: Math.round(profit), pct: price > 0 ? Math.round(profit / price * 1000) / 10 : 0 }; }
+  function maxBuy(price, pct, comm, pack, tiers) { return Math.floor(price * (1 - comm - TAX - pct / 100) - delivery(price, tiers) - pack); }
+  function pcs(x) { return String(x).replace('.', ',') + '%'; }
+  function ageText(at, now) { if (!at) return ''; var h = Math.max(0, Math.round((now - at) / 3600000)); return h < 1 ? 'менее часа назад' : h < 72 ? h + ' ч назад' : Math.round(h / 24) + ' дн. назад'; }
+  function isFirst(kx) { return kx.ours !== null && kx.ours !== undefined && (kx.place !== null && kx.place !== undefined ? kx.place === 1 : (kx.min === null || kx.min === undefined || kx.ours <= kx.min)); }
+  function facts(it, now) {
+    var kx = it.kx, out = []; if (!kx) return out;
+    if (kx.tracked && kx.stock !== null && kx.stock !== undefined) out.push({ t: 'на складе по таблице: ' + kx.stock + ' шт.' }); else out.push({ t: 'остаток таблица не ведёт' });
+    if (it.transit_total > 0) out.push({ t: 'в пути: ' + it.transit_total + ' шт.', lvl: 'warn' });
+    out.push({ t: 'продано за 30 дн.: ' + kx.v30 + ' шт.' });
+    var perDay = kx.v30 / 30; if (kx.tracked && kx.stock !== null && kx.stock !== undefined && perDay > 0) out.push(kx.stock <= 0 ? { t: 'товара нет, продажи идут', lvl: 'bad' } : { t: 'хватит на ' + Math.floor(kx.stock / perDay) + ' дн.' });
+    if (!kx.at) out.push({ t: 'цен Kaspi по товару ещё нет' });
+    else if (kx.ours === null || kx.ours === undefined) out.push({ t: 'Kaspi: нас нет на карточке' + (kx.min !== null && kx.min !== undefined ? ', лидер ' + fm(kx.min) : ''), lvl: 'warn' });
+    else if (isFirst(kx)) out.push({ t: 'Kaspi: мы первые, цена ' + fm(kx.ours), lvl: 'ok' });
+    else out.push({ t: 'Kaspi: ' + (kx.place || '?') + '-е место' + (kx.n ? ' из ' + kx.n : '') + ', наша ' + fm(kx.ours) + ', лидер ' + fm(kx.min) });
+    if (kx.last_p) out.push({ t: 'последняя закупка: ' + fm(kx.last_p) + (kx.last_d ? ' (' + shortD(kx.last_d) + ')' : '') });
+    if (kx.at) out.push({ t: 'цены Kaspi проверены ' + ageText(kx.at, now), lvl: now - kx.at > FRESH_MS ? 'warn' : '' });
+    return out;
+  }
+  function advise(it, tiers, qty, price, now) {
+    var kx = it.kx, out = { items: [], profit: null, pct: null, loss: false, low: false }, W = out.items; if (!kx) return out;
+    var perDay = kx.v30 / 30, haveStock = kx.tracked && kx.stock !== null && kx.stock !== undefined;
+    if (it.transit_total > 0) W.push({ lvl: 'warn', t: 'уже заказано и в пути ' + it.transit_total + ' шт.: проверьте «В пути», чтобы не купить повторно' });
+    if (haveStock && kx.stock > 0 && perDay > 0 && kx.stock / perDay >= 14) W.push({ lvl: 'warn', t: 'на складе по таблице уже ' + kx.stock + ' шт. (хватит на ' + Math.floor(kx.stock / perDay) + ' дн.)' });
+    else if (haveStock && kx.stock > 0 && perDay === 0) W.push({ lvl: 'warn', t: 'на складе по таблице уже ' + kx.stock + ' шт., а продаж за 30 дней нет' });
+    if (kx.at && (kx.ours === null || kx.ours === undefined)) W.push({ lvl: 'warn', t: 'нас нет на карточке Kaspi: пока предложение не вернётся, товар продаваться не будет' });
+    if (kx.pause) W.push({ lvl: 'warn', t: 'закупка товара на паузе: ' + kx.pause.status + (kx.pause.reason ? ' — ' + kx.pause.reason : '') + (kx.pause.remind ? ' (напомнить после ' + fmtD(kx.pause.remind) + ')' : '') });
+    var p = Number(String(price).replace(',', '.')), q = Number(qty);
+    if (!(p > 0)) return out;
+    var cov = 0, covProfit = 0, covLoss = false, covLow = false;
+    if (kx.sold && kx.sold.length && q >= 1 && q === Math.floor(q)) {
+      var units = [], byNo = {}, nos = []; kx.sold.forEach(function (o) { for (var i = 0; i < o.qty && units.length < 50; i++) units.push(o); });
+      if (haveStock) units = units.slice(0, Math.max(0, -kx.stock));
+      cov = Math.min(q, units.length);
+      for (var u = 0; u < cov; u++) {
+        var so = units[u], pf = Math.round((so.rev - so.costs - p) * 100) / 100, pc = so.rev > 0 ? Math.round(pf / so.rev * 1000) / 10 : 0; covProfit += pf;
+        if (pf < 0) covLoss = true; else if (pc < GREEN) covLow = true;
+        if (!byNo[so.no]) { byNo[so.no] = { no: so.no, n: 0, rev: so.rev, pf: pf, pc: pc }; nos.push(so.no); }
+        byNo[so.no].n++;
+      }
+      nos.forEach(function (no) { var b = byNo[no]; W.push({ lvl: b.pf < 0 ? 'bad' : b.pc < GREEN ? 'warn' : 'ok', t: 'уже продано, ждёт передачи: заказ №' + no + ' — ' + b.n + ' шт. по ' + fm(b.rev) + ' → при закупке ' + fm(p) + ' маржа ' + fm(b.pf) + ' (' + pcs(b.pc) + ')' + (b.pf < 0 ? ' — УБЫТОК' : b.pc < GREEN ? ' — ниже ' + GREEN + '%' : '') }); });
+      if (cov === q) W.push({ lvl: 'info', t: 'вся закупка закрывает уже проданные заказы, цену лидера для этих штук не считаю' });
+    }
+    var free = q >= 1 ? q - cov : 0;
+    var base = null, kind = '';
+    if (kx.at && kx.ours !== null && kx.ours !== undefined && isFirst(kx)) { base = kx.ours; kind = 'first'; }
+    else if (kx.at && kx.min !== null && kx.min !== undefined) { base = kx.min - 1; kind = (kx.ours === null || kx.ours === undefined) ? 'absent' : 'behind'; }
+    else if (kx.at && kx.ours !== null && kx.ours !== undefined) { base = kx.ours; kind = 'ours'; }
+    else if (kx.tp) { base = kx.tp; kind = 'table'; }
+    if (cov > 0 && free === 0) { out.total = covProfit; out.profit = Math.round(covProfit / q); out.pct = null; out.loss = covLoss; out.low = !covLoss && covLow; }
+    else if (!(base > 0)) { W.push({ lvl: 'info', t: 'нет цены Kaspi для расчёта маржи' + (cov > 0 ? ' остальных штук' : '') }); if (cov > 0) { out.total = covProfit; out.loss = covLoss; out.low = !covLoss && covLow; } }
+    else {
+      var m = margin(base, p, kx.comm, kx.pack, tiers); out.profit = m.profit; out.pct = m.pct; out.loss = covLoss || m.profit < 0; out.low = !out.loss && (covLow || m.pct < GREEN);
+      if (cov > 0) { out.total = covProfit + free * m.profit; out.profit = Math.round(out.total / q); }
+      var mt = (cov > 0 ? 'для остальных ' + free + ' шт.: ' : '') + 'маржа ' + fm(m.profit) + ' (' + pcs(m.pct) + ')', lead =kind === 'first' ? 'мы первые: цена ' + fm(base) + ', при закупке ' + fm(p) + ' ' + mt
+        : kind === 'behind' ? 'вы на ' + (kx.place || '?') + '-м месте' + (kx.n ? ' из ' + kx.n : '') + ', лидер ' + fm(kx.min) + ' → при цене лидер − 1 ₸ (' + fm(base) + ') и закупке ' + fm(p) + ' ' + mt
+        : kind === 'absent' ? 'лидер ' + fm(kx.min) + ' → при цене лидер − 1 ₸ (' + fm(base) + ') и закупке ' + fm(p) + ' ' + mt
+        : kind === 'ours' ? 'при вашей цене ' + fm(base) + ' и закупке ' + fm(p) + ' ' + mt : 'по цене из таблицы ' + fm(base) + ' и закупке ' + fm(p) + ' ' + mt;
+      W.push({ lvl: m.profit < 0 ? 'bad' : m.pct < GREEN ? 'warn' : 'ok', t: lead + (m.profit < 0 ? ' — УБЫТОК' : m.pct < GREEN ? ' — ниже ' + GREEN + '%' : '') });
+      var mb = maxBuy(base, GREEN, kx.comm, kx.pack, tiers);
+      W.push({ lvl: 'info', t: mb > 0 ? 'максимальная закупка для маржи ' + GREEN + '%: ' + fm(mb) + (p > mb ? ' (вы берёте дороже на ' + fm(p - mb) + ')' : '') : 'при такой цене продажи маржу ' + GREEN + '% не получить' });
+      if (!kx.at || now - kx.at > FRESH_MS) W.push({ lvl: 'warn', t: 'цены Kaspi давно не проверялись: расчёт ориентировочный' });
+    }
+    if (kx.last_p) { var d = Math.round(p - kx.last_p); W.push(d === 0 ? { lvl: 'info', t: 'цена как в прошлой закупке (' + fm(kx.last_p) + ')' } : { lvl: d > 0 ? 'warn' : 'ok', t: 'последняя закупка была ' + fm(kx.last_p) + (kx.last_d ? ' (' + shortD(kx.last_d) + ')' : '') + ', сейчас ' + (d < 0 ? 'дешевле' : 'дороже') + ' на ' + fm(Math.abs(d)) }); }
+    if (q >= 1 && q === Math.floor(q)) {
+      if (kx.v30 > 0) {
+        var need = Math.max(0, Math.ceil(kx.v30 / 30 * COVER - 1e-9) - (haveStock ? kx.stock : 0) - (it.transit_total || 0));
+        if (q > need) W.push({ lvl: 'warn', t: need > 0 ? 'на ' + COVER + ' дн. нужно ещё ≈ ' + need + ' шт.; вы берёте больше (' + q + ' шт.)' : 'на ' + COVER + ' дн. товара уже хватает (по продажам, остатку и пути); вы берёте ' + q + ' шт.' });
+        else W.push({ lvl: 'info', t: 'на ' + COVER + ' дн. нужно ещё ≈ ' + need + ' шт.' });
+      } else W.push({ lvl: 'info', t: 'продаж за 30 дней нет: ориентира по количеству нет' });
+    }
+    return out;
+  }
+  var DOW_FULL = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'], MON_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  function reportDateTitle(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return ''; var d = new Date(iso + 'T12:00:00Z'); return DOW_FULL[d.getUTCDay()] + ', ' + Number(m[3]) + ' ' + MON_GEN[Number(m[2]) - 1]; }
+  function reportMonthTitle(from, to) { var a = /^(\d{4})-(\d{2})-(\d{2})$/.exec(from || ''), b = /^(\d{4})-(\d{2})-(\d{2})$/.exec(to || ''); if (!a || !b) return ''; return 'С ' + Number(a[3]) + ' по ' + Number(b[3]) + ' ' + MON_GEN[Number(b[2]) - 1]; }
+  function vsText(p) { if (p === null || p === undefined) return ''; if (p === 0) return '≈ как обычно'; return (p > 0 ? '▲ +' : '▼ −') + Math.abs(p) + '%'; }
+  function reportBars(y) {
+    if (!y || !y.orders) return { full: false, partial: false, rows: [] };
+    var full = y.costed === y.orders, part = !full && y.costed > 0, base = full ? y.rev : y.rev_c, w = function (v) { return base > 0 ? Math.max(0, Math.min(100, Math.round(v / base * 1000) / 10)) : 0; };
+    if (!full && !part) return { full: false, partial: false, rows: [{ label: 'Выручка', val: y.rev, pct: 100, kind: 'rev' }, { label: 'Комиссия', val: -y.comm, pct: y.rev ? Math.round(y.comm / y.rev * 1000) / 10 : 0, kind: 'cut' }, { label: 'Доставка', val: -y.del, pct: y.rev ? Math.round(y.del / y.rev * 1000) / 10 : 0, kind: 'cut' }] };
+    var comm = full ? y.comm : y.comm_c, del = full ? y.del : y.del_c;
+    return { full: full, partial: part, rows: [
+      { label: 'Выручка', val: base, pct: 100, kind: 'rev' }, { label: 'Комиссия', val: -comm, pct: w(comm), kind: 'cut' }, { label: 'Доставка', val: -del, pct: w(del), kind: 'cut' },
+      { label: 'Себестоимость', val: -y.cost, pct: w(y.cost), kind: 'cut' }, { label: 'Налог, упаковка', val: -(y.tax + y.pack), pct: w(y.tax + y.pack), kind: 'cut' }, { label: 'Прибыль', val: y.profit, pct: w(Math.max(0, y.profit)), kind: 'profit' }] };
+  }
+  var TODAY_BLOCKS = [
+    { k: 'absent', title: 'Включить предложение', hint: 'Товар на складе есть, а нас нет на карточке: теряем продажи.', tone: 'bad', done: 'Сделано', later: 'Позже' },
+    { k: 'g', title: 'Снизить цену', hint: 'Станем первыми, маржа останется не ниже 15%.', tone: 'warn', done: 'Сделано', later: 'Позже' },
+    { k: 'up', title: 'Поднять цену', hint: 'Мы первые, маржа ниже 30%. Поднимайте постепенно.', tone: 'ok', done: 'Сделано', later: 'Позже' },
+    { k: 'restock', title: 'Закупить', hint: 'Товара нет, закупка выгодна. Предельная цена посчитана от маржи 15%.', tone: 'warn', done: 'Оформить закупку', later: 'Пауза' },
+    { k: 'r', title: 'Цену не гоним', hint: 'Лидера не догнать без маржи ниже 15%. Показаны товары с продажами от 3 шт.', tone: 'info', done: 'Понятно', later: 'Позже' },
+    { k: 'nobuy', title: 'Данные', hint: 'Без цены закупки маржу не посчитать.', tone: 'warn', done: 'Сделано', later: 'Позже' }
+  ];
+  function pctC(x) { return (x < 0 ? '−' : '') + String(Math.abs(x)).replace('.', ',') + '%'; }
+  function todayLines(kind, x) {
+    var sold = 'продано ' + x.v30 + ' за 30 дней', place = x.place ? ', сейчас место ' + x.place : '';
+    if (kind === 'absent') return { action: 'Проверьте наличие на полке и включите предложение.' + (x.min === null ? ' На карточке вообще нет предложений: проверьте, не снята ли она.' : ''), facts: 'На складе ' + x.stock + ' шт.' + (x.min !== null ? ' · лидер ' + fm(x.min) : '') + ' · ' + sold };
+    if (kind === 'g') return { action: 'Снизить ' + fm(x.ours) + ' → ' + fm(x.target) + '.', facts: 'Лидер ' + fm(x.min) + place + ' · маржа ' + pctC(x.tm.c) + ' (' + (x.tm.p > 0 ? '+' : '') + fm(x.tm.p) + ' с штуки) · ' + sold };
+    if (kind === 'up') return { action: 'Поднять ' + fm(x.ours) + ' → ' + fm(x.raise) + (x.capped ? ' (до маржи 30%)' : ' (второй продавец ' + fm(x.min) + ')') + '.', facts: 'Маржа ' + pctC(x.nm.c) + ' → ' + pctC(x.rm.c) + ' · +' + fm(x.gain) + ' с штуки · ' + sold };
+    if (kind === 'restock') {
+      var st = x.pause ? x.pause.s + (x.pause.r ? ': ' + x.pause.r : '') : '', money = x.tm ? 'При цене лидер − 1 (' + fm(x.target) + ') маржа ' + pctC(x.tm.c) + ' · ' + sold : sold;
+      if (x.recheck) return { action: '⏰ Пора перепроверить паузу (' + st + ').' + (x.tm && x.tm.c >= 15 && x.maxbuy > 0 ? ' Если купить можно, платить не больше ' + fm(x.maxbuy) + ' за штуку.' : ''), facts: money };
+      return { action: x.maxbuy > 0 ? 'Купить, платить не больше ' + fm(x.maxbuy) + ' за штуку.' : 'Закупка пока невыгодна.', facts: money };
+    }
+    if (kind === 'r') return { action: 'Лидера не догнать' + (x.floor ? ': ниже ' + fm(x.floor) + ' не опускаться.' : '.'), facts: 'Лидер ' + fm(x.min) + (x.place ? ' (мы на месте ' + x.place + ')' : '') + ' · при его цене маржа ' + pctC(x.tm.c) + (x.loss ? ' · убыток' : '') + ' · ' + sold };
+    return { action: 'Впишите цену закупки в «Товарах»: без неё маржа не считается.', facts: 'Продано ' + x.v30 + ' за 30 дней · остаток ' + x.stock + ' шт.' };
+  }
+  function wbUrl(name) { return 'https://www.wildberries.ru/catalog/0/search.aspx?search=' + encodeURIComponent(String(name || '').substring(0, 80)); }
+  function quantumUrl(sku) { return 'https://app.quantumbot.kz/merchant/30354192/products?query=' + encodeURIComponent(sku); }
+  function kaspiUrl(sku) { return 'https://kaspi.kz/shop/p/x-' + encodeURIComponent(sku) + '/?c=710000000'; }
+  function ozUrl(name) { return 'https://www.ozon.ru/search/?text=' + encodeURIComponent(String(name || '').substring(0, 80)); }
+  function cardTitle(t) { return { checkstock: 'Проверьте остаток на складе', risk: 'Риск опоздания', overdue: 'Проверить задержку', ready: 'Отметить «Прибыл»', zamler: 'Передать в Zamler', short: 'Не хватает к сроку' }[t] || t; }
+  return { norm: norm, fmtD: fmtD, shortD: shortD, isoOk: isoOk, fm: fm, tsD: tsD, tsT: tsT, BUCKETS: BUCKETS, matchQ: matchQ, filterRows: filterRows, counts: counts, TODAY_BLOCKS: TODAY_BLOCKS, todayLines: todayLines, reportBars: reportBars, reportDateTitle: reportDateTitle, reportMonthTitle: reportMonthTitle, vsText: vsText, qtyError: qtyError, recvError: recvError, extraOf: extraOf, delivery: delivery, margin: margin, maxBuy: maxBuy, facts: facts, advise: advise, ageText: ageText, totals: totals, selectAllPlan: selectAllPlan, reconcile: reconcile, bucketLabel: bucketLabel, purposeLabel: purposeLabel, groupName: groupName, newKey: newKey, needMatch: needMatch, numErr: numErr, dateErr: dateErr, addCheck: addCheck, wbUrl: wbUrl, ozUrl: ozUrl, quantumUrl: quantumUrl, kaspiUrl: kaspiUrl, cardTitle: cardTitle };
+})();
+var BUILD = 'cabinet-v3 · 2026-12-20 19:48 UTC';
+var SX = (function () {
+const norm = s => String(s === undefined || s === null ? '' : s).toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+const TR2 = [['shch', 'щ'], ['sch', 'щ'], ['sh', 'ш'], ['ch', 'ч'], ['zh', 'ж'], ['ya', 'я'], ['yu', 'ю'], ['yo', 'е'], ['ye', 'е'], ['ts', 'ц'], ['kh', 'х'], ['ph', 'ф'], ['ee', 'и'], ['oo', 'у']];
+const TR1 = { a: 'а', b: 'б', c: 'к', d: 'д', e: 'е', f: 'ф', g: 'г', h: 'х', i: 'и', j: 'ж', k: 'к', l: 'л', m: 'м', n: 'н', o: 'о', p: 'п', q: 'к', r: 'р', s: 'с', t: 'т', u: 'у', v: 'в', w: 'в', x: 'кс', y: 'и', z: 'з' };
+function translit(s) { let r = String(s); TR2.forEach(p => { r = r.split(p[0]).join(p[1]); }); return r.replace(/[a-z]/g, c => TR1[c] || c); }
+function lev(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = []; for (let j = 0; j <= b.length; j++) prev[j] = j;
+  for (let i = 1; i <= a.length; i++) { const cur = [i]; let best = i; for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (cur[j] < best) best = cur[j]; } if (best > max) return max + 1; prev = cur; }
+  return prev[b.length];
+}
+function skel(s) { return /^[a-z]{5,}$/.test(s) ? s.replace(/[aeiouyh]/g, '') : ''; }
+function phonetic(x, y) { const a = skel(x), b = skel(y); return a.length >= 3 && b.length >= 3 && x[0] === y[0] && lev(a, b, 1) <= 1; }
+function fuzzyOne(tv, lim, w, wt) {
+  return [w, wt].some(y => tv.some(x => y.indexOf(x) >= 0 || (Math.abs(x.length - y.length) <= lim && lev(x, y, lim) <= lim) || (y.length > x.length && lev(x, y.slice(0, x.length), lim) <= lim) || phonetic(x, y)));
+}
+function makeSearchIndex(items) {
+  const rows = [], byWord = {}, words = [];
+  (items || []).forEach((it, i) => {
+    const title = norm(it.title), hay = norm([it.title, it.variant, it.article, it.sku, it.product_code].join(' '));
+    rows.push({ it, art: norm(it.article), id: norm(it.sku), title, hay, k: title + '\u0000' + norm(it.variant) });
+    hay.split(/[^a-zа-я0-9]+/).forEach(w => { if (w.length < 3) return; const key = '_' + w; let e = byWord[key]; if (!e) { e = byWord[key] = { w, t: translit(w), rows: [] }; words.push(e); } if (e.rows[e.rows.length - 1] !== i) e.rows.push(i); });
+  });
+  return { rows, words };
+}
+function searchIndexed(ix, query) {
+  const q = norm(query); if (!q) return [];
+  const toks = q.split(' '), res = [], rest = [];
+  ix.rows.forEach((r, i) => {
+    if (!toks.every(t => r.hay.indexOf(t) >= 0)) { rest.push(i); return; }
+    const rank = (r.art && r.art === q) || r.id === q ? 0 : ((r.art && r.art.indexOf(q) === 0) || r.id.indexOf(q) === 0) ? 1 : r.title.indexOf(q) >= 0 ? 2 : 3;
+    res.push({ it: r.it, rank, k: r.k });
+  });
+  const fz = [], near = toks.map(t => { const m = {}; if (t.length >= 4) { const lim = t.length >= 8 ? 2 : 1, tv = [t, translit(t)]; ix.words.forEach(e => { if (fuzzyOne(tv, lim, e.w, e.t)) e.rows.forEach(i => { m[i] = 1; }); }); } return m; });
+  rest.forEach(i => { const r = ix.rows[i]; if (toks.every((t, j) => near[j][i] || r.hay.indexOf(t) >= 0)) fz.push({ it: r.it, rank: 4, k: r.k }); });
+  const cmp = (a, b) => a.rank - b.rank || (a.k < b.k ? -1 : a.k > b.k ? 1 : 0);
+  res.sort(cmp); fz.sort(cmp);
+  return res.concat(fz).map(r => r.it);
+}
+return { make: makeSearchIndex, find: searchIndexed };
+})();
+var CAB_URL = 'https://kaspi.kz/mc/#/orders?status=NEW';
+function isMobile() { try { var p = TG && TG.platform ? String(TG.platform) : ''; if (/^(android|android_x|ios)$/.test(p)) return true; if (/^(tdesktop|macos|weba|webk|web|unknown)$/.test(p) && p !== 'unknown') return false; return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || ''); } catch (e) { return false; } }
+function kaspiOpen(orderNo, what) { return isMobile() ? '<div class="meta" style="width:100%">На телефоне: откройте приложение Kaspi Pay, найдите заказ <b>№' + esc(orderNo) + '</b> (поиск по номеру) и ' + what + '. Затем вернитесь сюда.</div>' : '<button class="btn sm out" data-act="kaspicab">Перейти в кабинет Kaspi</button><div class="meta" style="width:100%">Откройте кабинет Kaspi, войдите (телефон и SMS-код вводите сами), найдите заказ <b>№' + esc(orderNo) + '</b> через поиск и ' + what + '. Затем вернитесь сюда.</div>'; }
+var START_VIEW = 'url', PIN_ON = '1' === '1';
+if (START_VIEW === 'url') { var sv = /[?&]v=(need|transit|add|attention|history|report|today)(&|$|#)/.exec(location.search || ''); START_VIEW = sv ? sv[1] : 'home'; }
+var TG = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+var PAGE = 30, PENDING_KEY = 'juma_pending', SESS_KEY = 'juma_sess';
+var SESS = { sid: '', cs: '' }, memStore = {};
+var S = { view: 'auth', stack: [], auth: { state: 'starting', code: '', error: '' }, loading: false, error: '', today: '', home: null,
+  need: null, needQ: '', needErr: '', rows: [], suppliers: [], sel: {}, f: { bucket: 'all', supplier: '', q: '' }, shown: 30, review: null, result: null, notes: [], open: {},
+  rep: null, repErr: '', tdy: null, tdyErr: '', tdyExp: {}, tdyUndo: null, photoMap: {}, photoTried: {}, att: null, attErr: '', hist: null, histQ: '', histErr: '', histOpen: {}, buy: null, modal: null, syncBusy: false,
+  add: { step: 'search', q: '', res: null, resErr: '', loading: false, sel: {}, rows: [], supplier: 'WB', other: '', eta: '', unknown: false, key: '', busy: false, netErr: '', result: null, warn: '', tiers: null, skew: 0 } };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function ssGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return memStore[k] || null; } }
+function ssSet(k, v) { memStore[k] = v; try { if (v) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (e) {  } }
+function lsGet() { try { return JSON.parse(localStorage.getItem(PENDING_KEY) || 'null'); } catch (e) { return memStore[PENDING_KEY] || null; } }
+function lsSet(v) { memStore[PENDING_KEY] = v; try { if (v) localStorage.setItem(PENDING_KEY, JSON.stringify(v)); else localStorage.removeItem(PENDING_KEY); } catch (e) {  } }
+var API_BASE = 'https://script.google.com/macros/s/', API_KEY = 'juma_api', API_ID = '', API_NEW = false;
+function qParam(n) { var m = new RegExp('[?&]' + n + '=([^&#]*)').exec(location.search || ''); return m ? decodeURIComponent(m[1]) : ''; }
+function gRun() { return window.google && window.google.script && window.google.script.run; }
+(function () {
+  if (gRun()) return; var a = qParam('a'), old = ssGet(API_KEY) || ''; if (!/^[\w-]{20,120}$/.test(a)) a = '';
+  API_ID = a || old; API_NEW = !!(a && old && a !== old); if (a && a !== old) ssSet(API_KEY, a);
+})();
+function tgSign() { if (TG && TG.initData) return TG.initData; var m = /[#&]tgWebAppData=([^&]*)/.exec(location.hash || ''); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
+function srv(fn, args, ok, bad) {
+  var g = gRun(); if (g) { var r = g.withSuccessHandler(ok).withFailureHandler(bad); r[fn].apply(r, args); return; }
+  if (!API_ID) { bad(new Error('Откройте кабинет кнопкой «Кабинет» в боте: в этой ссылке нет адреса сервера.')); return; }
+  var body = JSON.stringify({ app: fn, args: args });
+  fetch(API_BASE + API_ID + '/exec', { method: 'POST', body: body, credentials: 'omit', redirect: 'follow' }).then(function (x) { return x.text(); }).then(function (t) {
+    var j; try { j = JSON.parse(t); } catch (e) { throw new Error('Сервер Google не ответил как нужно. Повторите через несколько секунд.'); }
+    if (j && j.ok) ok(j.result); else bad(new Error(j && j.error ? j.error : 'Сервер Google вернул ошибку'));
+  }).catch(function (e) { bad(/fetch|network|load failed/i.test(String(e && e.message)) ? new Error('Нет связи с сервером. Проверьте интернет и повторите.') : e); });
+}
+function raw(fn, arg) { return new Promise(function (ok, bad) { srv(fn, [arg], ok, function (e) { bad(new Error(e && e.message ? e.message : String(e))); }); }); }
+var inflight = 0;
+function busy(d, fn) { inflight += d; var b = document.getElementById('busybar'), w = document.getElementById('workmsg'); if (b) b.className = inflight > 0 ? 'on' : ''; if (w) w.innerHTML = inflight > 0 && /^(app(Link|Buy|Cancel|SetEta|Arrived|Receive(?!Preview)|PurchaseEdit))/.test(fn || S.busyFn || '') ? '<div class="box warn working">Сохраняю… (обычно несколько секунд, не закрывайте)</div>' : ''; }
+function call(fn, arg) {
+  var sid0 = SESS.sid, t0 = Date.now(), wr = /^app(Link|Buy(?!Preview)|Cancel|SetEta|Arrived|Receive(?!Preview)|PurchaseSave|PurchaseEdit|Ack|TodayMark|Sync)/.test(fn); busy(1, fn); S.busyFn = fn; if (wr) S.wgen++;
+  return new Promise(function (ok, bad) {
+    srv(fn, [{ sid: SESS.sid, cs: SESS.cs }, arg], function (r) { busy(-1, fn); S.quick = false; if (wr) { S.wgen++; S.at = {}; if (SNAP) SNAP.got = 0; } S.lastMs = Date.now() - t0; S.lastFn = fn; var tm = { fn: fn, ms: S.lastMs, srv: r && r._t ? r._t : null }; S.tmLast = tm; if (/^app(Link|Buy|Cancel|SetEta|Arrived|Receive|PurchaseSave)/.test(fn)) S.tmWrite = tm; ok(r); }, function (e) {
+      busy(-1, fn); if (wr) { S.wgen++; S.at = {}; } S.lastMs = Date.now() - t0; S.lastFn = fn;
+      var m = e && e.message ? e.message : String(e);
+      if (/Нет доступа|откройте кабинет заново/i.test(m) && SESS.sid === sid0 && S.view !== 'auth') { var qk = S.quick; S.quick = false; SESS = { sid: '', cs: '' }; ssSet(SESS_KEY, null); wipeLocal(); S.view = 'auth'; S.auth = { state: 'expired', code: '', error: '' }; if (qk) begin(); else draw(); }
+      bad(new Error(m));
+    });
+  });
+}
+function openUrl(u) { try { if (TG && TG.openLink) TG.openLink(u); else window.open(u, '_blank'); } catch (e) { window.open(u, '_blank'); } }
+function today() { return S.today || (S.home && S.home.today) || new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10); }
+function th(u) { return u ? '<div class="th"><img src="' + esc(u) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\'нет фото\'"></div>' : '<div class="th">нет фото</div>'; }
+var SNAP_KEY = 'juma_snap', SCR_KEY = 'juma_scr', SNAP = null, SNAP_IX = null, SNAP_BUSY = null, SNAP_MAX_AGE = 5 * 60e3, FRESH_VIEW = 30e3, keepT = null;
+var VIEW_DATA = { home: 'home', need: 'need', attention: 'att', transit: 'list', today: 'tdy', history: 'hist', report: 'rep' };
+S.at = {}; S.oldAt = {}; S.wgen = 0;
+function lsPut(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { try { localStorage.removeItem(k); } catch (e2) {  } } }
+function lsRead(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+function wipeLocal() {
+  clearTimeout(keepT); [SNAP_KEY, SCR_KEY].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {  } });
+  SNAP = null; SNAP_IX = null; S.at = {}; S.oldAt = {}; S.wgen++; S.home = S.need = S.att = S.tdy = S.rep = S.hist = S.review = S.result = S.buy = S.modal = null; S.rows = []; S.suppliers = []; S.sel = {}; S.photoMap = {};
+  S.add.q = ''; S.add.res = null; S.add.sel = {}; S.add.rows = []; S.add.step = 'search'; S.add.result = null; S.add.summary = null;
+}
+function loaded(name) {
+  S.at[name] = Date.now(); delete S.oldAt[name]; clearTimeout(keepT);
+  keepT = setTimeout(function () { if (S.view === 'auth') return; lsPut(SCR_KEY, { v: 1, at: S.at, old: S.oldAt, home: S.home, need: S.need, att: S.att, rows: S.rows, suppliers: S.suppliers, tdy: S.tdy, rep: S.rep, hist: S.histQ ? null : S.hist }); }, 800);
+}
+function restoreLocal() {
+  var d = lsRead(SCR_KEY), s = lsRead(SNAP_KEY);
+  if (d && d.v === 1) {
+    ['home', 'need', 'att', 'tdy', 'rep', 'hist'].forEach(function (k) { if (!S[k] && d[k]) { S[k] = d[k]; S.oldAt[k] = (d.at || {})[k] || (d.old || {})[k] || 1; } });
+    if (S.home) delete S.home.today;
+    if (!S.rows.length && d.rows && d.rows.length) { S.rows = d.rows; S.suppliers = d.suppliers || []; S.oldAt.list = (d.at || {}).list || (d.old || {}).list || 1; }
+  }
+  if (!SNAP && s && s.v === 1 && s.items && s.items.length) { SNAP = s; SNAP_IX = null; SNAP.got = 0; snapWarm(); }
+}
+function ask(fn, arg) { var g = S.wgen; return call(fn, arg).then(function (d) { return g === S.wgen || S.view === 'auth' ? d : ask(fn, arg); }); }
+function drawIf(v) {
+  if (S.view !== v) return; var a = document.activeElement;
+  if (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && !/^(q|nq|aq|hq)$/.test(a.id || '')) return;
+  draw();
+}
+function oldMark() { var t = S.oldAt[VIEW_DATA[S.view]]; return t ? '<div class="oldmark">' + (t > 1 ? 'Данные на ' + esc(L.tsT(t)) : 'Прошлые данные') + (inflight > 0 ? ' · обновляю…' : '') + '</div>' : ''; }
+function snapFrom(d) {
+  if (d.items) SNAP = { v: 1, ver: d.ver, built: d.built, items: d.items, kn: d.kn, tiers: d.tiers }; else if (!SNAP || SNAP.ver !== d.ver) return false;
+  if (d.items) SNAP_IX = null; SNAP.built = d.built; SNAP.inv = d.inv || {}; SNAP.sold = d.sold || {}; SNAP.skew = d.server_now ? d.server_now - Date.now() : 0; SNAP.got = Date.now();
+  lsPut(SNAP_KEY, SNAP); snapWarm(); return true;
+}
+function loadSnap(refresh) {
+  if (SNAP_BUSY && !refresh) return SNAP_BUSY;
+  var p = ask('appSnapshot', { ver: SNAP ? SNAP.ver : '', refresh: refresh ? 1 : 0 }).then(function (d) { if (S.view === 'auth') return d; if (!snapFrom(d)) { SNAP = null; return ask('appSnapshot', { ver: '' }).then(function (d2) { snapFrom(d2); snapApply(); return d2; }); } snapApply(); return d; });
+  SNAP_BUSY = p; var done = function () { if (SNAP_BUSY === p) SNAP_BUSY = null; }; p.then(done, done); return p;
+}
+function snapApply() {
+  var A = S.add; if (!SNAP) return; if (SNAP.tiers) A.tiers = SNAP.tiers; A.skew = SNAP.skew || 0;
+  var by = {}; SNAP.items.forEach(function (r) { by[r[0]] = r; });
+  Object.keys(A.sel).forEach(function (k) { if (by[k]) A.sel[k] = snapItem(by[k]); });
+  A.rows.forEach(function (r) { var x = by[r.sku] && snapItem(by[r.sku]); if (!x) return; r.kx = x.kx; r.tf = x.transit_free; r.transit_total = x.transit_total; if (!r.photo) r.photo = x.photo; });
+  if (S.view !== 'add') return;
+  if (A.step === 'search') { if (A.q.trim()) localSearch(); } else if (A.step === 'form') updAdd(); else if (A.step === 'review' && !A.busy) draw();
+}
+function snapKx(a) {
+  if (!a || !SNAP.kn) return null; var o = {}; SNAP.kn.forEach(function (k, i) { o[k] = a[i]; }); o.tracked = !!o.tracked;
+  o.pause = o.pause_status ? { status: o.pause_status, reason: o.pause_reason || '', remind: o.pause_remind || '' } : null; delete o.pause_status; delete o.pause_reason; delete o.pause_remind; return o;
+}
+function snapItem(r) {
+  var v = (SNAP.inv || {})[r[0]] || [0, 0, 0], kx = snapKx(r[7]), sold = (SNAP.sold || {})[r[0]]; if (kx && sold) kx.sold = sold;
+  return { sku: r[0], article: r[1], title: r[2], variant: r[3], stock_ref: r[4], product_code: r[5] === 1 ? r[0] : r[5], photo: r[6], kx: kx, stock_cabinet: v[0], transit_free: v[1], transit_total: v[2] };
+}
+function snapIndex() {
+  if (SNAP && !SNAP_IX) SNAP_IX = SX.make(SNAP.items.map(function (r) { return { sku: r[0], article: r[1], title: r[2], variant: r[3], product_code: r[5] === 1 ? r[0] : r[5], raw: r }; }));
+}
+function snapWarm() { setTimeout(function () { if (SNAP && !SNAP_IX) { snapIndex(); SX.find(SNAP_IX, 'прогрев'); } }, 60); }
+function localSearch() {
+  var A = S.add, t0 = Date.now(); snapIndex();
+  var f = SX.find(SNAP_IX, A.q), items = f.slice(0, 40).map(function (x) { return snapItem(x.raw); });
+  if (SNAP.tiers) A.tiers = SNAP.tiers; A.skew = SNAP.skew || 0;
+  A.res = { items: items, total: f.length, catalog_size: SNAP.items.length, local: true, ms: Date.now() - t0 }; A.loading = false; A.resErr = ''; pickOne(A.res); draw();
+  clearTimeout(photoT); photoT = setTimeout(function () { if (S.view === 'add' && S.add.res && S.add.res.local) fillPhotos(S.add.res.items.slice(0, 8).filter(function (i) { return !i.photo; }).map(function (i) { return i.sku; })); }, 1500);
+}
+var photoT = null;
+function pickOne(d) { var A = S.add; if (!A.autoPick) return; A.autoPick = false; var one = d.items.filter(function (i) { return i.sku === A.q; })[0]; if (one) A.sel[one.sku] = one; }
+function catRefresh() {
+  var A = S.add; if (A.catBusy) return; A.catBusy = true; A.catMsg = ''; draw();
+  loadSnap(true).then(function (d) { A.catBusy = false; A.catMsg = d.refresh === 'ok' ? 'Каталог обновлён.' : d.refresh === 'recent' ? 'Каталог уже обновлялся меньше 5 минут назад. Если товар добавлен только что, повторите чуть позже.' : 'Обновить каталог не удалось. Повторите позже.'; if (A.q.trim() && SNAP) localSearch(); else drawIf('add'); }).catch(function (e) { A.catBusy = false; A.catMsg = 'Обновить не удалось: ' + e.message; drawIf('add'); });
+}
+function loadBoot() { return ask('appBoot', {}).then(function (f) { applyFresh(f); S.error = ''; drawIf(S.view); }); }
+function logout() {
+  if (S.pending || qList().length) { S.toast = 'Сначала завершите незаписанное действие (оно показано вверху экрана).'; S.outAsk = false; draw(); return; }
+  var a = { sid: SESS.sid, cs: SESS.cs }; ssSet(SESS_KEY, null); SESS = { sid: '', cs: '' }; wipeLocal(); S.outAsk = false; S.stack = []; S.view = 'auth'; S.auth = { state: 'out', code: '', error: '' }; draw();
+  raw('appLogout', a).catch(function () {  });
+}
+var pollT = null, PIN_CS = '';
+function pinLogin() {
+  var i = document.getElementById('pin-in'), pin = i ? String(i.value || '').trim() : '', a = S.auth; if (a.busy) return;
+  if (!/^\d{4}$/.test(pin)) { a.error = 'Введите 4 цифры.'; draw(); return; }
+  a.busy = true; a.error = ''; draw();
+  raw('appPinLogin', { cs: PIN_CS, pin: pin }).then(function (r) {
+    if (r.state === 'active') { SESS = { sid: r.sid, cs: PIN_CS, exp: Date.now() + 29 * 86400e3 }; enter(r.fresh); return; }
+    a.busy = false; a.error = r.state === 'locked' ? 'Слишком много неверных вводов. Подождите ' + r.minutes + ' мин. или откройте кабинет кнопкой «Кабинет» в боте.' : r.state === 'bad' ? 'Неверный ПИН. Осталось попыток: ' + r.left + '.' : 'ПИН не задан.'; draw(); setTimeout(function () { var x = document.getElementById('pin-in'); if (x) { x.value = ''; x.focus(); } }, 50);
+  }).catch(function (e) { a.busy = false; a.error = e.message; draw(); });
+}
+function newSecret() { var a = new Uint8Array(16), c = window.crypto || window.msCrypto; if (c && c.getRandomValues) c.getRandomValues(a); else for (var i = 0; i < 16; i++) a[i] = Math.floor(Math.random() * 256); return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+function begin() {
+  if (API_NEW) { API_NEW = false; ssSet(SESS_KEY, null); ssSet(Q_KEY, null); lsSet(null); wipeLocal(); }
+  var saved = ssGet(SESS_KEY);
+  if (saved && saved.ok && saved.exp > Date.now()) { SESS = saved; S.quick = true; enter(); return; }
+  if (saved && saved.sid && saved.cs) raw('appSession', { sid: saved.sid, cs: saved.cs }).then(function (r) { if (r.state === 'active') { SESS = saved; enter(); } else { wipeLocal(); fresh(); } }).catch(function () { fresh(); });
+  else { wipeLocal(); if (PIN_ON && !tgSign()) askPin(newSecret()); else fresh(); }
+}
+function askPin(cs) { PIN_CS = cs; S.view = 'auth'; S.auth = { state: 'pin', code: '', error: '', busy: false }; draw(); setTimeout(function () { var i = document.getElementById('pin-in'); if (i) i.focus(); }, 50); }
+function fresh(nopin) {
+  var cs = newSecret(); S.view = 'auth'; S.auth = { state: 'starting', code: '', error: '' }; draw();
+  var sign = nopin ? '' : tgSign(); raw('appStart', { cs: cs, nopin: !!nopin, initData: sign }).then(function (r) {
+    if (r.state === 'pin') { askPin(cs); return; }
+    SESS = { sid: r.sid, cs: cs }; ssSet(SESS_KEY, SESS);
+    if (r.state === 'active') enter(); else { S.auth = { state: 'pending', code: r.code, error: '' }; draw(); poll(); }
+  }).catch(function (e) { if (sign && PIN_ON && /Подпись/.test(e.message)) { S.signBad = true; askPin(newSecret()); return; } S.auth = { state: 'error', code: '', error: e.message }; draw(); });
+}
+function poll() {
+  clearTimeout(pollT);
+  pollT = setTimeout(function () {
+    raw('appSession', { sid: SESS.sid, cs: SESS.cs }).then(function (r) { if (r.state === 'active') enter(); else if (r.state === 'pending') poll(); else { S.auth = { state: 'expired', code: '', error: '' }; draw(); } }).catch(function () { poll(); });
+  }, 2500);
+}
+function enter(got) { SESS.ok = true; if (!SESS.exp) SESS.exp = Date.now() + 11 * 3600e3; ssSet(SESS_KEY, SESS); S.view = 'home'; S.stack = []; var p = lsGet(); S.pending = p; if (START_VIEW && START_VIEW !== 'home' && START_VIEW.indexOf('__') < 0) { restoreLocal(); applyFresh(got); go(START_VIEW, true); } else { restoreLocal(); applyFresh(got); draw(); }
+  qRun();
+  if (S.view !== 'report') loadSnap().catch(function () {  });
+  (got ? Promise.resolve() : loadBoot().catch(function (e) { if (S.view === 'home') { S.error = e.message; draw(); } })).then(function () { if (S.view !== 'auth' && S.view !== 'today' && !S.at.tdy) return loadToday(); })
+    .then(function () { if (S.view !== 'auth' && !S.at.hist && !S.histQ) return loadHist(); }).then(function () { if (S.view !== 'auth' && !S.at.rep) return loadReport(); });
+}
+function drawAuth() {
+  var a = S.auth, h = '<div class="pad"><h1>🧰 Кабинет закупок</h1>';
+  if (a.state === 'starting') h += '<div class="empty">Проверяю доступ…</div>';
+  else if (a.state === 'pin') h += '<div class="box info"><h3>Введите ПИН-код</h3>4 цифры, которые вы задали для кабинета.</div><input id="pin-in" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" style="font-size:32px;text-align:center;letter-spacing:12px;margin-top:12px"' + (a.busy ? ' disabled' : '') + '>' + (a.error ? '<div class="msg">' + esc(a.error) + '</div>' : '') + '<div style="margin-top:12px"><button class="btn pri wide" data-act="pinok"' + (a.busy ? ' disabled' : '') + '>' + (a.busy ? 'Проверяю…' : 'Войти') + '</button></div><div style="margin-top:10px"><button class="btn wide" data-act="pinalt">Войти через подтверждение в боте</button></div>';
+  else if (a.state === 'pending') h += '<div class="box info"><h3>Подтвердите вход в Telegram</h3>Бот прислал вам сообщение с кодом. Если код совпадает с этим, нажмите «Это я».</div><div class="code">' + esc(a.code) + '</div><div class="meta" style="text-align:center">Жду подтверждения…</div><div style="margin-top:14px"><button class="btn wide" data-act="reauth">Запросить новый код</button></div>';
+  else if (a.state === 'out') h += '<div class="box ok"><h3>Вы вышли</h3>Копия данных с этого устройства удалена. Данные магазина не изменились.</div><button class="btn pri wide" data-act="reauth">Войти снова</button>';
+  else if (a.state === 'expired') h += '<div class="box warn"><h3>Доступ истёк или не подтверждён</h3>Откройте кабинет заново: нажмите кнопку ниже и подтвердите вход в боте. Если кнопка не помогла, откройте «Кабинет» в чате с ботом.</div><button class="btn pri wide" data-act="reauth">Открыть заново</button>';
+  else h += '<div class="box bad"><h3>Не удалось войти</h3>' + esc(a.error) + '</div><button class="btn pri wide" data-act="reauth">Повторить</button>';
+  return h + '<div class="foot">Версия ' + esc(BUILD) + '</div></div>';
+}
+function go(v, noPush) { if (!noPush && S.view !== v) S.stack.push(S.view); S.view = v; S.error = ''; S.modal = null; draw(); window.scrollTo(0, 0); loadView(v); }
+function back() { var v = S.stack.pop() || 'home'; S.view = v; S.modal = null; draw(); window.scrollTo(0, 0); }
+function loadView(v, force) { var vd = VIEW_DATA[v]; if (!force && vd && (vd === 'list' ? S.rows.length : S[vd]) && S.at[vd] && Date.now() - S.at[vd] < FRESH_VIEW && !(v === 'history' && S.histQ)) return;
+  if (v === 'home') loadHome(); else if (v === 'need') loadNeed(); else if (v === 'transit') loadTransit(); else if (v === 'attention') loadAtt(); else if (v === 'history') loadHist(); else if (v === 'report') loadReport(); else if (v === 'today') loadToday(); else if (v === 'add' && S.add.step === 'search' && !S.add.res) {  } }
+function loadHome() { return ask('appHome', {}).then(function (d) { S.home = d; S.today = d.today; loaded('home'); drawIf('home'); }).catch(function (e) { S.error = e.message; drawIf('home'); }); }
+function loadNeed() { S.needErr = ''; return ask('appNeed', {}).then(function (d) { S.need = d; S.today = d.today; loaded('need'); drawIf('need'); }).catch(function (e) { S.needErr = e.message; drawIf('need'); }); }
+function loadAtt() { S.attErr = ''; return ask('appAttention', {}).then(function (d) { S.att = d; S.today = d.today; loaded('att'); drawIf('attention'); }).catch(function (e) { S.attErr = e.message; drawIf('attention'); }); }
+function loadReport() { S.repErr = ''; return ask('appReport', {}).then(function (d) { S.rep = d; loaded('rep'); drawIf('report'); }).catch(function (e) { S.repErr = e.message; drawIf('report'); }); }
+function loadHist() { S.histErr = ''; var hq = S.histQ; return ask('appHistory', { q: hq }).then(function (d) { if (S.histQ !== hq) return; S.hist = d; loaded('hist'); drawIf('history'); }).catch(function (e) { S.histErr = e.message; drawIf('history'); }); }
+function applyFresh(f) {
+  if (!f) return false;
+  if (f.home) { S.home = f.home; S.today = f.home.today; loaded('home'); }
+  if (f.need) { S.need = f.need; loaded('need'); }
+  if (f.att) { S.att = f.att; loaded('att'); }
+  if (f.list) { S.rows = f.list.rows; S.suppliers = f.list.suppliers; loaded('list'); var rc = L.reconcile(S.sel, S.rows); S.sel = rc.sel; }
+  return true;
+}
+function loadTransit(keepSel) {
+  S.loading = true; S.error = ''; draw();
+  return ask('appList', {}).then(function (d) {
+    S.rows = d.rows; S.today = d.today; S.suppliers = d.suppliers; S.loading = false; loaded('list');
+    var rc = L.reconcile(S.sel, S.rows); S.sel = rc.sel; S.notes = [];
+    if (rc.dropped.length) S.notes.push('Уже получены и убраны из выбора: ' + rc.dropped.length + ' поз.');
+    if (rc.capped.length) S.notes.push('Количество уменьшено до актуального остатка: ' + rc.capped.length + ' поз.');
+    drawIf('transit');
+  }).catch(function (e) { S.loading = false; S.error = e.message; drawIf('transit'); });
+}
+function syncNow() {
+  if (S.syncBusy) return; S.syncBusy = true; draw();
+  call('appSync', {}).then(function (d) { S.syncBusy = false; S.syncMsg = d.result && d.result.ok === false ? 'Обновить не удалось: ' + d.result.error : (d.result && d.result.skipped ? 'Пропущено: ' + d.result.skipped : 'Данные обновлены'); loadView(S.view, true); }).catch(function (e) { S.syncBusy = false; S.syncMsg = 'Обновить не удалось: ' + e.message; draw(); });
+}
+function syncLine(sy) {
+  if (!sy) return '';
+  var t = sy.last_success ? L.tsT(sy.last_success) : '';
+  var h = '<div class="box ' + (sy.stale ? 'warn' : 'info') + '" style="margin:8px 10px;padding:9px 12px;font-size:13.5px">' +
+    (sy.error ? '⚠ Данные Kaspi НЕ обновились: ' + esc(sy.error) + '. Последняя успешная загрузка: ' + (t || 'не было') + '. Список может быть неактуальным.' :
+      !sy.last_success ? '⚠ Kaspi ещё не синхронизировался' + (sy.token_set ? '' : ' (токен чтения не задан)') + ': показаны только тестовые данные.' :
+        sy.stale ? '⚠ Данные Kaspi устарели: последняя загрузка ' + t + '.' : 'Данные Kaspi обновлены: ' + t + '.') +
+    ' <button class="btn sm" data-act="sync"' + (S.syncBusy ? ' disabled' : '') + '>' + (S.syncBusy ? 'Обновляю…' : '⟳ Обновить') + '</button>' + (S.syncMsg ? '<div class="meta">' + esc(S.syncMsg) + '</div>' : '') + '</div>';
+  return h;
+}
+function topbar(title, extra) { return '<div class="top"><div class="hd">' + (S.stack.length ? '<button class="btn sm" data-act="back" aria-label="Назад">←</button>' : '') + '<h1>' + esc(title) + '</h1>' + (S.view !== 'home' ? '<button class="btn sm" data-act="nav" data-v="home">🏠</button>' : '') + '</div>' + oldMark() + (extra || '') + '</div><div id="qbox">' + qInner() + '</div>'; }
+function navBar() {
+  var h = S.home || {}, items = [['today', '☀️', 'Сегодня', 0], ['report', '📊', 'Итоги', 0], ['need', '🛒', 'Закупить', h.need || 0], ['transit', '🚚', 'В пути', h.transit_positions || 0], ['history', '📜', 'История', 0]];
+  return '<div class="nav">' + items.map(function (i) { return '<button data-act="nav" data-v="' + i[0] + '" class="' + (S.view === i[0] ? 'on' : '') + '"><span class="ic">' + i[1] + (i[3] ? '<span class="bdg">' + i[3] + '</span>' : '') + '</span>' + i[2] + '</button>'; }).join('') + '</div>';
+}
+function pendBox() {
+  var p = S.pending; if (!p || !p.fn) return '';
+  return '<div class="box warn"><h3>Есть неподтверждённая операция</h3>Связь прервалась, и результат неизвестен. Проверка безопасна: повторно ничего не запишется.<div style="margin-top:8px"><button class="btn pri sm" data-act="resume">Проверить результат</button> <button class="btn sm" data-act="dropPend">Скрыть</button></div></div>';
+}
+function drawHome() {
+  var h = S.home, c = h || {}, out = topbar('JUMA · Кабинет закупок');
+  out += pendBox();
+  if (S.error) out += '<div class="box bad"><h3>Не удалось загрузить</h3>' + esc(S.error) + '<div style="margin-top:8px"><button class="btn sm" data-act="reload">Повторить</button></div></div>';
+  if (!h && !S.error) return out + '<div class="empty">Загрузка…</div>' + navBar();
+  if (h) {
+    out += syncLine(h.sync);
+    out += '<div class="tiles"><button class="tile" data-act="nav" data-v="need"><span class="ic">🛒</span><b>Закупить</b><span>' + (c.need || 0) + ' ' + plural(c.need || 0, 'товар', 'товара', 'товаров') + '</span></button>' +
+      '<button class="tile" data-act="nav" data-v="transit"><span class="ic">🚚</span><b>В пути</b><span>' + (c.transit_positions || 0) + ' ' + plural(c.transit_positions || 0, 'позиция', 'позиции', 'позиций') + '</span></button>' +
+      '<button class="tile' + (c.attention ? ' att' : '') + '" data-act="nav" data-v="attention"><span class="ic">⚠️</span><b>Требует внимания</b><span>' + (c.attention || 0) + ' ' + plural(c.attention || 0, 'задача', 'задачи', 'задач') + '</span></button>' +
+      '<button class="tile" data-act="nav" data-v="history"><span class="ic">📜</span><b>История</b><span>' + (c.history || 0) + ' ' + plural(c.history || 0, 'закупка', 'закупки', 'закупок') + '</span></button></div>';
+    out += '<div style="padding:0 10px;display:flex;flex-direction:column;gap:8px"><button class="btn pri wide" data-act="nav" data-v="today">☀️ Что сделать сегодня</button><button class="btn wide" data-act="addopen">➕ Добавить закупку</button></div>';
+    if (c.pin_set === false) out += '<div class="box info" style="margin:0 10px 10px"><b>Задайте ПИН-код</b><div class="meta">Тогда вход в кабинет будет по 4 цифрам, без кода из бота.</div><div style="margin-top:8px"><button class="btn sm pri" data-act="pinopen">Задать ПИН</button></div></div>';
+    out += '<div class="meta" style="padding:10px 14px">' + (c.test_orders ? 'Тестовые заказы: ' + c.test_orders + ' (помечены «ТЕСТ»). ' : '') + 'Заказы Kaspi: ' + (c.real_orders || 0) + '.</div>';
+    out += '<div class="foot">Версия ' + esc(c.build || BUILD) + tmLine(S.tmWrite, 'Последняя запись') + tmLine(S.tmLast, 'Последний запрос') + '</div>';
+    out += '<div style="padding:0 10px 14px">' + (S.outAsk ? '<div class="box warn" style="margin:0">Копия данных на этом устройстве будет удалена, при следующем входе она загрузится заново.<div style="display:flex;gap:8px;margin-top:8px"><button class="btn sm pri" data-act="logoutok">Выйти и удалить</button><button class="btn sm" data-act="logoutno">Отмена</button></div></div>' : '<button class="btn wide" data-act="logout">Выйти и удалить данные с этого устройства</button>') + '</div>';
+  }
+  return out + navBar();
+}
+function tmLine(t, label) {
+  if (!t) return ''; var s = function (ms) { return (ms / 1000).toFixed(1).replace('.', ','); };
+  var h = '<br>' + esc(label) + ' (' + esc(t.fn) + '): ' + s(t.ms) + ' с';
+  if (t.srv) { var x = t.srv, rest = Math.max(0, t.ms - x.total); h += ' · сервер ' + s(x.total) + ' с: очередь ' + s(x.wait_lock) + ', чтение листов ' + s(x.load) + ', расчёт ' + s(x.run) + ', запись ' + s(x.flush) + '; связь и запуск ' + s(rest) + ' с'; }
+  return h;
+}
+function plural(n, a, b, c) { n = Math.abs(n) % 100; var m = n % 10; return n > 10 && n < 20 ? c : m > 1 && m < 5 ? b : m === 1 ? a : c; }
+function drawNeed() {
+  var d = S.need, out = topbar('Нужно закупить', '<input type="search" id="nq" placeholder="Поиск: название, вариант, артикул, № заказа" value="' + esc(S.needQ) + '">');
+  if (S.needErr) return out + '<div class="box bad"><h3>Не удалось загрузить</h3>' + esc(S.needErr) + '<div style="margin-top:8px"><button class="btn sm" data-act="reload">Повторить</button></div></div>' + navBar();
+  if (!d) return out + '<div class="empty">Загрузка…</div>' + navBar();
+  out += syncLine(d.sync);
+  var vis = d.items.filter(function (it) { return L.needMatch(it, S.needQ); });
+  if (d.unknown_orders && d.unknown_orders.length) out += '<div class="box warn" style="font-size:13.5px">Заказов с неподтверждённым типом: ' + d.unknown_orders.length + '. Kaspi не передал признак предзаказа, поэтому они не включены. Проверьте в кабинете Kaspi.</div>';
+  if (!d.items.length) out += '<div class="empty">Все действующие предзаказы обеспечены.</div>';
+  else if (!vis.length) out += '<div class="empty">Ничего не найдено.</div>';
+  vis.forEach(function (it) {
+    out += '<div class="card" data-id="' + esc(it.sku) + '"><div class="r">' + th(it.photo) + '<div class="inf"><div class="nm">' + esc(it.title) + '</div><div class="meta">' + esc([it.variant, it.article ? 'арт. ' + it.article : ''].filter(Boolean).join(' · ')) + '</div>' +
+      '<div class="tags"><span class="tag warn">Нужно ' + it.missing + ' шт.</span>' + (it.check_stock ? '<span class="tag">по таблице на складе ' + it.table_stock + ' шт.: проверьте полку</span>' : '') + (it.test ? '<span class="tag">ТЕСТ</span>' : '') + '<span class="tag">' + it.orders.length + ' ' + plural(it.orders.length, 'заказ', 'заказа', 'заказов') + '</span></div></div></div>' +
+      '<details open><summary>Заказы</summary>' + it.orders.map(function (o) { return '<div class="li">№' + esc(o.kaspi_order) + ' · ' + o.missing + ' из ' + o.qty + ' шт. · срок Kaspi ' + L.shortD(o.deadline) + (o.eco ? ' · цена продажи <b>' + L.fm(o.eco.revenue) + '</b>' : '') + (o.arrival ? ' · прибытие ' + L.shortD(o.arrival) + (o.arrival_derived ? ' (расчётное)' : '') : '') + (o.composition && o.composition.length ? '<details><summary class="meta">Состав заказа (' + o.composition.length + ')</summary>' + o.composition.map(function (c) { return '<div class="meta">' + (c.current ? '▶ ' : '') + esc(c.name) + ' × ' + c.qty + '</div>'; }).join('') + '</details>' : '') + '</div>'; }).join('') + '</details>';
+    if (it.needs_recon) out += '<div class="msg">По товару есть неразрешённый ручной приход: сначала сверка в боте. Закупка пока недоступна.</div>';
+    if (it.free_total > 0) out += '<div class="box ok" style="margin:8px 0 0"><b>Есть свободный товар в пути: ' + it.free_total + ' шт.</b>' + it.free_lines.map(function (f) { return '<div class="li">Закупка ' + esc(f.purchase_id) + ' · ' + esc(f.supplier) + ' · ' + f.free + ' шт. · ' + (f.eta ? 'ожидается ' + L.fmtD(f.eta) : 'дата неизвестна') + ' <button class="btn sm" data-act="linkopen" data-line="' + esc(f.line_id) + '">Привязать →</button></div>'; }).join('') + '</div>';
+    out += '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn out sm" data-act="ext" data-u="' + esc(L.wbUrl(it.name)) + '">Открыть WB</button><button class="btn out sm" data-act="ext" data-u="' + esc(L.ozUrl(it.name)) + '">Открыть Ozon</button></div>' +
+      '<button class="btn pri wide" style="margin-top:8px" data-act="buyopen"' + (it.needs_recon ? ' disabled' : '') + '>Купил — оформить</button></div>';
+  });
+  out += '<div class="meta" style="padding:6px 14px">Переход на WB/Ozon покупкой не считается. Закупка записывается только после «Сохранить закупку».</div>';
+  return out + navBar();
+}
+function openBuy(sku) {
+  var it = (S.need.items || []).filter(function (x) { return x.sku === sku; })[0]; if (!it) return;
+  S.buy = { sku: sku, it: it, supplier: 'WB', other: '', qty: String(it.missing), price: '', eta: '', unknown: false, pv: null, step: 'form', busy: false, key: '', netErr: '', stale: '' };
+  go('buy'); schedulePv(true);
+}
+var pvT = null;
+function schedulePv(now) {
+  var b = S.buy; if (!b) return; clearTimeout(pvT);
+  pvT = setTimeout(function () {
+    if (L.numErr(b.qty, 'количество', true)) { b.pv = null; updBuy(); return; }
+    var q0 = Number(b.qty); call('appBuyPreview', { sku: b.sku, qty: Number(b.qty) }).then(function (pv) { if (S.buy === b) { b.pv = pv; b.pvQ = q0; b.pvAt = Date.now(); updBuy(); } }).catch(function (e) { b.pvErr = e.message; updBuy(); });
+  }, now ? 0 : 350);
+}
+function mgCalc(eco, price) {
+  var p = Number(String(price).replace(',', '.')); if (!eco || !(p > 0) || !(eco.revenue > 0)) return null;
+  var m = Math.round((eco.revenue - eco.costs - p) * 100) / 100; return { margin: m, pct: Math.round(m / eco.revenue * 1000) / 10 };
+}
+function mgText(g, qty) { return g ? ' · маржа <b style="color:' + (g.margin < 0 ? 'var(--bad)' : 'inherit') + '">' + L.fm(g.margin) + ' (' + String(g.pct).replace('.', ',') + '%)</b>' + (qty > 1 ? ' × ' + qty + ' = ' + L.fm(g.margin * qty) : '') : ''; }
+function distHtml(pv, price) {
+  if (!pv) return '<div class="meta">Введите количество: покажу, как оно распределится по заказам.</div>';
+  var totM = 0, totR = 0, anyM = false;
+  var h = '<b>Распределение</b>' + pv.alloc.map(function (a) { var g = mgCalc(a.eco, price); if (g) { anyM = true; totM += g.margin * a.qty; totR += a.eco.revenue * a.qty; }
+    return '<div class="l">Заказ №' + esc(a.kaspi_order) + ' — ' + a.qty + ' шт. (срок Kaspi ' + L.shortD(a.deadline) + ')' + (a.eco ? ' · цена продажи <b>' + L.fm(a.eco.revenue) + '</b>' : '') + mgText(g, a.qty) + (!a.eco ? ' <span class="meta">(маржа: заказа ещё нет в таблице учёта)</span>' : '') + '</div>'; }).join('');
+  if (anyM) h += '<div class="l"><b>Итого по заказам: маржа ' + L.fm(totM) + (totR > 0 ? ' (' + String(Math.round(totM / totR * 1000) / 10).replace('.', ',') + '%)' : '') + '</b></div>';
+  else if (!(Number(String(price || '').replace(',', '.')) > 0) && pv.alloc.some(function (a) { return a.eco; })) h += '<div class="meta">Введите цену закупки за штуку: покажу маржу по каждому заказу.</div>';
+  h += '<div class="l">' + (pv.to_stock > 0 ? 'На склад (сверх потребности): <b>' + pv.to_stock + ' шт.</b>' : 'На склад: 0 шт.') + '</div>';
+  if (pv.still_missing > 0) h += '<div class="l" style="color:var(--bad)">После этой закупки останется не обеспечено: ' + pv.still_missing + ' шт.</div>';
+  return h;
+}
+function buyErrs() {
+  var b = S.buy, e = { supplier: '', qty: L.numErr(b.qty, 'количество', true), price: L.numErr(b.price, 'цену'), eta: L.dateErr(b.eta, today()), general: '' };
+  if (!(b.supplier === 'Другой' ? b.other.trim() : b.supplier)) e.supplier = 'Укажите поставщика';
+  if (!b.eta && !b.unknown) e.general = 'Укажите ожидаемую дату или отметьте «Дата неизвестна»';
+  e.any = !!(e.supplier || e.qty || e.price || e.eta || e.general); return e;
+}
+function buySum() { var b = S.buy; return (!L.numErr(b.qty, 'q', true) && !L.numErr(b.price, 'p')) ? Number(b.qty) * Number(String(b.price).replace(',', '.')) : 0; }
+function updBuy() {
+  var b = S.buy; if (!b || S.view !== 'buy' || b.step !== 'form') return;
+  var el = document.getElementById('pvbox'), s = document.getElementById('buysum'), btn = document.querySelector('[data-act="buyreview"]'), e = buyErrs();
+  if (el) el.innerHTML = b.pvErr ? '<div class="msg">' + esc(b.pvErr) + '</div>' : distHtml(b.pv, b.price);
+  if (s) s.textContent = L.fm(buySum());
+  if (btn) btn.disabled = e.any;
+}
+function drawBuy() {
+  var b = S.buy; if (!b) return topbar('Оформить закупку') + navBar();
+  var it = b.it, e = buyErrs(), out = topbar(b.step === 'result' ? 'Закупка записана' : b.step === 'review' ? 'Проверьте закупку' : 'Оформить закупку');
+  if (b.step === 'result') {
+    var r = b.result, pv = r.preview;
+    return out + '<div class="pad"><div class="box ok"><div class="big">✅ Закупка записана: ' + esc(r.purchase_id) + '</div>' + esc(b.qty) + ' шт. · ' + esc(b.supplierName) + '. Склад не изменился: товар появится после приёмки в «В пути».</div>' +
+      '<div class="dist">' + distHtml(pv, b.price) + '</div><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn pri" data-act="nav" data-v="transit">🚚 В пути</button><button class="btn" data-act="nav" data-v="need">Нужно закупить</button></div></div>' + navBar();
+  }
+  out += '<div class="card"><div class="r">' + th(it.photo) + '<div class="inf"><div class="nm">' + esc(it.title) + '</div><div class="meta">' + esc([it.variant, it.article ? 'арт. ' + it.article : ''].filter(Boolean).join(' · ')) + '</div><div class="tags"><span class="tag warn">Нужно ' + it.missing + ' шт.</span></div></div></div></div>';
+  if (b.step === 'review') {
+    out += '<div class="pad">';
+    if (b.stale) out += '<div class="box warn"><h3>Заказы изменились</h3>' + esc(b.stale) + '</div>';
+    if (b.netErr) out += '<div class="box bad"><h3>Результат не подтверждён</h3>' + esc(b.netErr) + '<br>Повтор безопасен: вторая закупка не создастся.</div>';
+    out += '<div class="box info"><div class="big">' + esc(b.qty) + ' шт. × ' + L.fm(Number(String(b.price).replace(',', '.'))) + ' = ' + L.fm(buySum()) + '</div>Поставщик: <b>' + esc(b.supplier === 'Другой' ? b.other : b.supplier) + '</b><br>Ожидаем: <b>' + (b.eta ? L.fmtD(b.eta) : 'дата неизвестна') + '</b></div><div class="dist">' + distHtml(b.pv, b.price) + '</div>' +
+      '<div class="meta" style="margin-top:8px">Склад до приёмки не меняется. Распределение пересчитывается на сервере перед записью.</div></div>';
+    return out + '<div class="bar"><button class="btn" data-act="buyback"' + (b.busy ? ' disabled' : '') + '>Вернуться</button><button class="btn pri" style="flex:1" data-act="buysave"' + (b.busy ? ' disabled' : '') + '>' + (b.busy ? 'Записываю…' : 'Сохранить закупку') + '</button></div>' + navBar();
+  }
+  out += '<div class="pad"><span class="lab">Поставщик</span><div class="radio">' + ['WB', 'Ozon', 'Другой'].map(function (s) { return '<label><input type="radio" name="sup" value="' + s + '"' + (b.supplier === s ? ' checked' : '') + '><span>' + (s === 'WB' ? 'WB (Wildberries)' : s) + '</span></label>'; }).join('') + '</div>' +
+    '<div id="othbox" class="' + (b.supplier === 'Другой' ? '' : 'hide') + '"><input type="text" id="oth" placeholder="Название поставщика" value="' + esc(b.other) + '"></div><div class="msg" id="e-sup">' + esc(e.supplier) + '</div>' +
+    '<span class="lab">Количество</span><input type="text" inputmode="numeric" id="bq" value="' + esc(b.qty) + '"><div class="msg" id="e-qty">' + esc(e.qty) + '</div>' +
+    '<span class="lab">Фактическая цена за штуку, ₸</span><input type="text" inputmode="decimal" id="bp" value="' + esc(b.price) + '" placeholder="например 1000">' + lastHtml(b.last) + '<div class="msg" id="e-price">' + esc(e.price) + '</div>' +
+    '<span class="lab">Ожидаем получить</span><input type="date" id="be" value="' + esc(b.eta) + '"' + (b.unknown ? ' disabled' : '') + '><label style="display:block;margin-top:8px"><input type="checkbox" id="bu"' + (b.unknown ? ' checked' : '') + '> Дата неизвестна</label><div class="msg" id="e-eta">' + esc(e.eta || e.general) + '</div>' +
+    '<div class="dist" id="pvbox">' + (b.pvErr ? esc(b.pvErr) : distHtml(b.pv, b.price)) + '</div><div class="big" style="margin-top:12px">Итого: <span id="buysum">' + L.fm(buySum()) + '</span></div></div>';
+  return out + '<div class="bar"><div class="sum">Проверьте данные и нажмите «Проверить закупку»</div><button class="btn pri" data-act="buyreview"' + (e.any ? ' disabled' : '') + '>Проверить закупку</button></div>' + navBar();
+}
+function buyReview() {
+  var b = S.buy; if (buyErrs().any) return; b.busy = false; b.stale = ''; b.netErr = ''; b.pvErr = '';
+  if (b.pv && b.pvQ === Number(b.qty) && Date.now() - b.pvAt < 180e3) { b.step = 'review'; b.key = ''; draw(); window.scrollTo(0, 0); return; }
+  call('appBuyPreview', { sku: b.sku, qty: Number(b.qty) }).then(function (pv) { b.pv = pv; b.step = 'review'; b.key = ''; draw(); window.scrollTo(0, 0); }).catch(function (e) { b.pvErr = e.message; draw(); });
+}
+function buySave() {
+  var b = S.buy; if (!b || b.busy) return; b.busy = true; b.netErr = ''; if (!b.key) b.key = L.newKey('pc');
+  var arg = { key: b.key, sku: b.sku, supplier: b.supplier === 'Другой' ? b.other.trim() : b.supplier, qty: Number(b.qty), price: Number(String(b.price).replace(',', '.')), eta: b.unknown ? null : (b.eta || null), shown: b.pv ? b.pv.alloc.map(function (a) { return { order_code: a.order_code, qty: a.qty }; }) : [] };
+  lsSet({ kind: 'buy', fn: 'appBuyNeed', arg: arg }); S.pending = lsGet(); draw();
+  call('appBuyNeed', arg).then(function (r) {
+    lsSet(null); S.pending = null; b.busy = false;
+    if (r.stale) { b.pv = r.preview; b.stale = r.message; b.key = ''; draw(); return; }
+    b.result = r; b.supplierName = arg.supplier; b.step = 'result'; if (!applyFresh(r.fresh)) S.home = null; draw(); window.scrollTo(0, 0);
+  }).catch(function (e) { b.busy = false; b.netErr = e.message; draw(); });
+}
+function linkOpen(line) {
+  var it = null, fl = null; (S.need.items || []).forEach(function (x) { x.free_lines.forEach(function (f) { if (f.line_id === line) { it = x; fl = f; } }); });
+  if (!it) return; S.modal = { type: 'link', it: it, fl: fl, order: it.orders[0].code, qty: String(Math.min(fl.free, it.orders[0].missing)), busy: false, err: '', key: L.newKey('lk') }; draw();
+}
+function loadToday() { S.tdyErr = ''; return ask('appToday', {}).then(function (d) { S.tdy = d; if (d.today) S.today = d.today; loaded('tdy'); drawIf('today'); if (S.view === 'today') fillPhotos(d.photo_missing || []); }).catch(function (e) { S.tdyErr = e.message; drawIf('today'); }); }
+function fillPhotos(ids) {
+  var todo = (ids || []).filter(function (k) { return k && !S.photoMap[k] && !S.photoTried[k]; }).slice(0, 16); if (!todo.length) return;
+  todo.forEach(function (k) { S.photoTried[k] = 1; }); var batches = []; for (var i = 0; i < todo.length; i += 4) batches.push(todo.slice(i, i + 4));
+  batches.reduce(function (p, b) { return p.then(function () { return call('appPhotos', { keys: b }).then(function (r) { var any = false; Object.keys(r.photos || {}).forEach(function (k) { if (r.photos[k]) { S.photoMap[k] = r.photos[k]; any = true; } }); var ae = document.activeElement; if (any && (S.view === 'today' || (S.view === 'add' && !(ae && ae.tagName === 'INPUT')))) draw(); }); }); }, Promise.resolve()).catch(function () {  });
+}
+function todayMark(kind, sku, state, reason, name) {
+  var d = S.tdy; if (d && d.kinds && d.kinds[kind]) { d.kinds[kind].rows = d.kinds[kind].rows.filter(function (r) { return r.id !== sku; }); d.kinds[kind].hidden++; }
+  S.tdyUndo = state === 'undo' ? null : { kind: kind, sku: sku, name: name, state: state }; draw();
+  if (S.tdyUndo) { var mine = S.tdyUndo; setTimeout(function () { if (S.tdyUndo === mine) { S.tdyUndo = null; if (S.view === 'today') draw(); } }, 9000); }      
+  return call('appTodayMark', { kind: kind, sku: sku, state: state, reason: reason || '' }).then(function () { return ask('appToday', {}); }).then(function (n) { S.tdy = n; loaded('tdy'); drawIf('today'); fillPhotos(n.photo_missing || []); }).catch(function (e) { S.tdyUndo = null; S.toast = 'Не записалось: ' + e.message; loadToday(); });
+}
+function drawToday() {
+  var out = topbar('Сегодня');
+  if (S.tdyErr) return out + '<div class="box bad"><h3>Не удалось загрузить</h3>' + esc(S.tdyErr) + '<div style="margin-top:8px"><button class="btn sm" data-act="reload">Повторить</button></div></div>' + navBar();
+  var d = S.tdy; if (!d) return out + '<div class="empty">Загрузка…</div>' + navBar();
+  var card = 'background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden', tones = { bad: ['var(--badbg)', 'var(--bad)'], warn: ['var(--warnbg)', 'var(--warn)'], ok: ['var(--okbg)', 'var(--ok)'], info: ['var(--chip)', 'var(--mut)'] };
+  var shown = d.receive.length; L.TODAY_BLOCKS.forEach(function (b) { var kd = (d.kinds || {})[b.k]; if (kd) shown += Math.min(kd.rows.length, S.tdyExp[b.k] ? 15 : 5); });
+  var h = '<div style="padding:10px 12px 90px;display:flex;flex-direction:column;gap:12px">';
+  h += '<div style="padding:0 4px"><div class="meta">Что сделать</div><div style="font-size:22px;font-weight:700">' + esc(L.reportDateTitle(d.today)) + '</div></div>';
+  if (!d.ok) h += '<div class="box warn" style="margin:0"><h3>Списка действий пока нет</h3>' + esc(d.reason || '') + '</div>';
+  else {
+    if (d.stale) h += '<div class="box warn" style="margin:0">⚠ Список построен ' + esc(d.meta.built) + ': это больше суток назад. Утренний отчёт сегодня ещё не обновил его.</div>';
+    h += '<div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>Сделано сегодня: ' + d.done_today + '</b><span class="meta">на экране ' + shown + '</span></div><div style="height:8px;border-radius:999px;background:var(--chip);overflow:hidden"><div style="height:8px;border-radius:999px;background:var(--ac);width:' + (d.done_today + shown ? Math.round(d.done_today / (d.done_today + shown) * 100) : 0) + '%"></div></div></div>';
+  }
+  if (d.receive.length) {
+    h += '<section style="' + card + '"><div style="padding:16px 16px 12px;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="margin:0;font-size:18px">Принять товар</h2><div style="min-width:36px;text-align:center;padding:4px 10px;border-radius:999px;background:var(--okbg);color:var(--ok);font-size:14px;font-weight:700">' + d.receive.length + '</div></div><div class="meta" style="margin-top:4px">Приём до передачи заказа в Zamler: иначе закупка уйдёт «на склад».</div></div>' + d.receive.map(function (r) {
+      return '<div style="padding:14px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:10px">' + th(r.photo || S.photoMap[r.sku]) + '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:600;line-height:1.3">' + esc(r.name) + '</div><div style="font-size:14px">Принять ' + r.left + ' шт. из закупки ' + esc(r.purchase_id) + (r.supplier ? ' (' + esc(r.supplier) + ')' : '') + '.</div><div class="meta">' + r.left + ' шт. × ' + esc(L.fm(r.price)) + ' = ' + esc(L.fm(r.left * r.price)) + ' · ' + (r.bucket === 'o' ? 'срок прошёл' : 'ожидается сегодня') + '</div></div></div><div><button class="btn pri" data-act="trecv" data-pid="' + esc(r.purchase_id) + '" style="min-height:44px">Принять</button></div></div>';
+    }).join('') + '</section>';
+  }
+  if (d.ok) L.TODAY_BLOCKS.forEach(function (b) {
+    var kd = (d.kinds || {})[b.k]; if (!kd || (!kd.total && !kd.hidden)) return;
+    var exp = !!S.tdyExp[b.k], rows = kd.rows.slice(0, exp ? 15 : 5), left = Math.max(0, kd.total - kd.hidden - rows.length), tn = tones[b.tone];
+    h += '<section style="' + card + '"><div style="padding:16px 16px 12px;display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="margin:0;font-size:18px">' + esc(b.title) + '</h2><div style="min-width:36px;text-align:center;padding:4px 10px;border-radius:999px;background:' + tn[0] + ';color:' + tn[1] + ';font-size:14px;font-weight:700">' + Math.max(0, kd.total - kd.hidden) + '</div></div><div class="meta">' + esc(b.hint) + '</div></div>';
+    if (!rows.length) h += '<div style="padding:14px 16px;border-top:1px solid var(--line)" class="meta">' + (kd.hidden ? 'Всё отмечено на сегодня. Скрыто: ' + kd.hidden + (kd.bought ? ' (' + (b.k === 'nobuy' ? 'уже куплено или принято, цена известна кабинету' : 'уже куплено или принято, не предлагаю заново') + ': ' + kd.bought + ')' : '') + '.' : 'Пока ничего.') + '</div>';
+    rows.forEach(function (x) {
+      var ln = L.todayLines(b.k, x), primary = b.k === 'restock' ? 'tbuy' : 'tdone', secondary = b.k === 'restock' ? 'tpause' : 'tlater';
+      h += '<div style="padding:14px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px" data-k="' + b.k + '" data-sku="' + esc(x.id) + '"><div style="display:flex;gap:10px">' + th(x.photo || S.photoMap[x.id]) + '<div style="flex:1;min-width:0"><div data-act="tcard" style="font-size:15px;font-weight:600;line-height:1.3;cursor:pointer;text-decoration:underline dotted">' + esc(x.name) + '</div><div style="font-size:14px;line-height:1.4;margin-top:2px">' + esc(ln.action) + '</div><div class="meta" style="line-height:1.4">' + esc(ln.facts) + '</div></div></div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="' + primary + '" style="min-height:44px">' + esc(b.done) + '</button><button class="btn" data-act="' + secondary + '" style="min-height:44px">' + esc(b.later) + '</button><button class="btn" data-act="tcard" style="min-height:44px">Подробнее</button></div></div>';
+    });
+    if (left > 0) h += '<div style="padding:12px 16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px" class="meta"><span>Ещё ' + left + (kd.listed < kd.total ? ' (полный список в таблице «Список_цены»)' : '') + '</span>' + (exp || kd.rows.length <= 5 ? '' : '<button class="btn sm" data-act="tmore" data-k="' + b.k + '">Показать ещё</button>') + '</div>';
+    h += '</section>';
+  });
+  if (d.ok && d.meta) h += '<div class="meta" style="padding:0 4px">Проверено цен Kaspi: ' + d.meta.checked + ' из ' + d.meta.eligible + ' товаров. Список построен: ' + esc(d.meta.built) + '. На паузе закупки (скрыто): ' + (d.meta.counts.held || 0) + ' · закупка невыгодна: ' + (d.meta.counts.unprof || 0) + '.</div>';
+  h += '</div>';
+  if (S.tdyUndo) h += '<div class="box ok" style="position:fixed;left:8px;right:8px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:20;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px"><span>' + (S.tdyUndo.state === 'pause' ? 'Пауза: ' : S.tdyUndo.state === 'later' ? 'До завтра: ' : 'Готово: ') + esc(S.tdyUndo.name) + '</span><button class="btn sm" data-act="tundo">Отменить</button></div>';
+  return out + h + navBar();
+}
+function drawReport() {
+  var out = topbar('Итоги дня');
+  if (S.repErr) return out + '<div class="box bad"><h3>Не удалось загрузить</h3>' + esc(S.repErr) + '<div style="margin-top:8px"><button class="btn sm" data-act="reload">Повторить</button></div></div>' + navBar();
+  var d = S.rep; if (!d) return out + '<div class="empty">Загрузка…</div>' + navBar();
+  if (!d.ok) return out + '<div class="box warn"><h3>Итогов пока нет</h3>' + esc(d.reason || '') + '</div>' + navBar();
+  var s = d.snap, y = s.y, m = s.m, w = s.work || {}, vp = L.vsText(y.vs_profit), vr = L.vsText(y.vs_rev), card = 'background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px';
+  var h = '<div style="padding:10px 12px 18px;display:flex;flex-direction:column;gap:12px">';
+  if (d.stale) h += '<div class="box warn" style="margin:0">⚠ Итоги построены ' + esc(s.built) + ': это больше суток назад. Утренний отчёт сегодня ещё не обновил данные.</div>';
+  h += '<div style="padding:0 4px"><div class="meta">Итоги за вчера</div><div style="font-size:22px;font-weight:700">' + esc(L.reportDateTitle(s.date)) + '</div></div>';
+  h += '<section style="background:#0f3d38;color:#fff;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px"><div style="font-size:13px;color:#b7d6d1">Заработали вчера</div>' +
+    (y.costed ? '<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><div style="font-size:36px;line-height:1.05;font-weight:700">' + L.fm(y.profit) + '</div>' + (vp ? '<div style="padding:4px 10px;border-radius:999px;background:#d7f3e3;color:#14532d;font-size:13px;font-weight:700">' + esc(vp) + (y.vs_profit ? ' к обычному дню' : '') + '</div>' : '') + '</div><div style="font-size:13px;color:#cfe3df">Прибыль до постоянных расходов' + (y.costed < y.orders ? ' (по ' + y.costed + ' из ' + y.orders + ' заказов)' : '') + '</div>' : '<div style="font-size:20px;font-weight:700">' + (y.orders ? 'Прибыль не посчитана: нет себестоимости' : 'Выдач вчера не было') + '</div>') +
+    '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><div style="background:#16514a;border-radius:14px;padding:10px"><div style="font-size:12px;color:#b7d6d1">Выручка</div><div style="font-size:16px;font-weight:700">' + esc(L.fm(y.rev).replace(' ₸', '')) + '</div><div style="font-size:12px;color:#d7f3e3">' + esc(vr) + '</div></div>' +
+    '<div style="background:#16514a;border-radius:14px;padding:10px"><div style="font-size:12px;color:#b7d6d1">Маржа</div><div style="font-size:16px;font-weight:700">' + (y.margin === null ? '—' : String(y.margin).replace('.', ',') + '%') + '</div><div style="font-size:12px;color:#b7d6d1">от выручки</div></div>' +
+    '<div style="background:#16514a;border-radius:14px;padding:10px"><div style="font-size:12px;color:#b7d6d1">Выдано</div><div style="font-size:16px;font-weight:700">' + y.orders + ' зак.</div><div style="font-size:12px;color:#b7d6d1">' + y.qty + ' шт.</div></div></div>' +
+    '<div style="font-size:13px;color:#b7d6d1">Оформлено вчера: ' + y.created_n + ' ' + plural(y.created_n, 'заказ', 'заказа', 'заказов') + ' на ' + esc(L.fm(y.created_sum)) + '</div></section>';
+  var bars = L.reportBars(y);
+  if (bars.rows.length) {
+    h += '<section style="' + card + '"><h2 style="margin:0;font-size:17px">Откуда взялась прибыль</h2><div style="display:flex;flex-direction:column;gap:9px">' + bars.rows.map(function (r) {
+      var col = r.kind === 'rev' ? '#0f766e' : r.kind === 'profit' ? '#16a34a' : '#c2410c', strong = r.kind !== 'cut';
+      return (r.kind === 'profit' ? '<div style="height:1px;background:var(--line)"></div>' : '') + '<div style="display:flex;align-items:center;gap:10px"><div style="width:104px;font-size:13px;' + (strong ? 'font-weight:700' : 'color:var(--mut)') + '">' + esc(r.label) + '</div><div style="flex:1;height:14px;border-radius:7px;background:var(--chip)"><div style="width:' + r.pct + '%;height:14px;border-radius:7px;background:' + col + '"></div></div><div style="width:82px;text-align:right;font-size:13px;' + (strong ? 'font-weight:700' : 'color:var(--mut)') + '">' + esc(L.fm(r.val).replace(' ₸', '')) + '</div></div>';
+    }).join('') + '</div><div class="meta">К зачислению на Kaspi Pay по вчерашним выдачам: ' + esc(L.fm(y.to_kaspi)) + '. ' + (bars.full ? 'Себестоимость известна по всем заказам.' : bars.partial ? 'Себестоимость известна по ' + y.costed + ' из ' + y.orders + ' заказов: прибыль и полоски посчитаны по ним.' : 'Себестоимость неизвестна: прибыль не посчитана.') + '</div></section>';
+  }
+  h += '<section style="' + card + '"><div><h2 style="margin:0;font-size:17px">' + esc(L.reportMonthTitle(m.from, m.to)) + '</h2><div class="meta">' + m.orders + ' ' + plural(m.orders, 'заказ', 'заказа', 'заказов') + ' · ' + m.qty + ' шт.' + (m.full ? '' : ' · <b>предварительно</b>: себестоимость по ' + m.costed + ' из ' + m.orders + ' заказов') + '</div></div>' +
+    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><div style="background:var(--chip);border-radius:14px;padding:10px"><div class="meta">Выручка по выдачам</div><div style="font-size:18px;font-weight:700">' + esc(L.fm(m.rev)) + '</div></div><div style="background:var(--chip);border-radius:14px;padding:10px"><div class="meta">К зачислению на Kaspi Pay</div><div style="font-size:18px;font-weight:700">' + esc(L.fm(m.to_kaspi)) + '</div></div></div>' +
+    '<div style="display:flex;flex-direction:column;gap:7px;font-size:14px"><div style="display:flex;justify-content:space-between;gap:10px"><span>Прибыль по заказам</span><b>' + esc(L.fm(m.profit_orders)) + '</b></div>' +
+    '<div class="meta" style="display:flex;justify-content:space-between;gap:10px"><span>Реклама · бонусы Kaspi</span><span style="white-space:nowrap;flex:none">−' + esc(L.fm(m.ads)) + ' · −' + esc(L.fm(m.bonus)) + '</span></div>' +
+    '<div style="display:flex;justify-content:space-between;gap:10px"><span>Прибыль до постоянных расходов</span><b>' + esc(L.fm(m.before_fixed)) + '</b></div>' +
+    (m.fixed_known ? '<div class="meta" style="display:flex;justify-content:space-between;gap:10px"><span>' + esc((m.fixed_items || []).join(', ')) + ' за ' + m.fixed_days_done + ' из ' + m.fixed_days_all + ' дн.</span><span style="white-space:nowrap;flex:none">−' + esc(L.fm(m.fixed)) + '</span></div>' : '<div class="meta">Постоянные расходы не учтены.</div>') + '</div>' +
+    (m.fixed_known ? '<div style="background:var(--okbg);border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="font-size:14px;font-weight:600;color:var(--ok)">Прибыль после постоянных расходов' + (m.margin_after !== null ? ' · ' + String(m.margin_after).replace('.', ',') + '%' : '') + '</div><div style="font-size:20px;font-weight:700;color:var(--ok);white-space:nowrap">' + esc(L.fm(m.after)) + '</div></div>' : '') + (m.note ? '<div class="meta">' + esc(m.note) + '</div>' : '') + '</section>';
+  if (w.known && w.n) {
+    var sp = w.sum > 0 ? Math.round(w.sent_sum / w.sum * 1000) / 10 : 0;
+    h += '<section style="' + card + '"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2 style="margin:0;font-size:17px">Заказы в работе</h2><div class="meta">' + w.n + ' ' + plural(w.n, 'заказ', 'заказа', 'заказов') + ' · ' + esc(L.fm(w.sum)) + '</div></div>' +
+      '<div style="display:flex;height:16px;border-radius:8px;overflow:hidden"><div style="width:' + sp + '%;background:#0f766e"></div><div style="width:' + (100 - sp) + '%;background:#e0a526"></div></div>' +
+      '<div style="display:flex;flex-direction:column;gap:7px;font-size:14px"><div style="display:flex;justify-content:space-between;gap:10px"><span>🟢 Переданы курьеру Kaspi</span><b>' + w.sent_n + ' · ' + esc(L.fm(w.sent_sum)) + '</b></div><div style="display:flex;justify-content:space-between;gap:10px"><span>🟡 Ждут передачи</span><b>' + w.wait_n + ' · ' + esc(L.fm(w.wait_sum)) + '</b></div>' + (w.wait_pre ? '<div class="meta" style="padding-left:24px">из них предзаказов: ' + w.wait_pre + '</div>' : '') + '</div></section>';
+  }
+  h += '<section style="' + card + ';flex-direction:row;justify-content:space-between;align-items:center"><div><div class="meta">Склад по закупочной стоимости</div><div style="font-size:19px;font-weight:700">' + esc(L.fm((s.stock || {}).value || 0)) + '</div></div><div class="meta">' + ((s.stock || {}).units || 0) + ' шт.</div></section>';
+  if (s.loss && s.loss.n) h += '<div class="box warn" style="margin:0">Вчера с убытком: ' + s.loss.n + ' ' + plural(s.loss.n, 'заказ', 'заказа', 'заказов') + ', ' + esc(L.fm(s.loss.total)) + '.</div>';
+  h += '<div class="meta" style="padding:0 4px">Данные Kaspi обновлены: ' + esc(s.kaspi_updated || 'время неизвестно') + '. Итоги построены утренним отчётом: ' + esc(s.built) + '.</div></div>';
+  return out + h + navBar();
+}
+function addOpen() { S.add.step = S.add.rows.length || Object.keys(S.add.sel).length ? S.add.step : 'search'; go('add'); if (!SNAP || Date.now() - (SNAP.got || 0) > SNAP_MAX_AGE) loadSnap().catch(function () {  }); }
+function addSearch() {
+  var A = S.add; if (!A.q.trim()) { A.res = null; A.resErr = ''; drawKeep(); return; }
+  A.catMsg = ''; if (SNAP) { localSearch(); return; }
+  A.loading = true; A.resErr = ''; var q = A.q;
+  call('appCatalog', { q: q }).then(function (d) { if (A.q !== q || (A.res && A.res.local)) return; A.res = d; pickOne(d); if (d.tiers) A.tiers = d.tiers; if (d.server_now) A.skew = d.server_now - Date.now(); A.loading = false; drawIf('add'); fillPhotos(d.items.filter(function (i) { return !i.photo; }).map(function (i) { return i.sku; })); }).catch(function (e) { if (A.q !== q || (A.res && A.res.local)) return; A.loading = false; A.resErr = e.message; drawIf('add'); });
+}
+var addT = null;
+function drawAdd() {
+  var A = S.add, nsel = Object.keys(A.sel).length;
+  if (A.step === 'result') return topbar(A.result ? 'Закупка записана' : 'Закупка отправлена') + '<div class="pad">' + (A.result ? '<div class="box ok"><div class="big">✅ Закупка записана: ' + esc(A.result.purchase_id) + '</div>' + A.result.lines.length + ' поз. Склад не изменился: товар появится после приёмки в «В пути».</div>' : '<div class="box info"><div class="big">Закупка отправлена</div>Ждать не нужно, можно сразу работать дальше. Когда запишется, появится сообщение «Закупка записана». Если закроете кабинет раньше, запись проверится при следующем открытии.</div>') + (A.summary ? '<div class="card">' + A.summary.rows.map(function (x) { return '<div class="li"><b>' + esc(x.title) + (x.variant ? ' · ' + esc(x.variant) : '') + '</b><div class="meta">' + x.q + ' шт. × ' + esc(L.fm(x.p)) + ' = <b>' + esc(L.fm(x.q * x.p)) + '</b></div></div>'; }).join('') + '<div style="margin-top:8px;font-weight:700">Итого закуплено: ' + esc(L.fm(A.summary.rows.reduce(function (s, x) { return s + x.q * x.p; }, 0))) + '</div></div>' : '') + '<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn pri" data-act="nav" data-v="transit">🚚 В пути</button><button class="btn" data-act="addnew">Добавить ещё закупку</button></div></div>' + navBar();
+  if (A.step === 'review') return drawAddReview();
+  if (A.step === 'form') return drawAddForm();
+  var out = topbar('Добавить закупку', '<input type="search" id="aq" placeholder="Название, бренд, артикул, несколько слов" value="' + esc(A.q) + '">');
+  out += pendBox();
+  if (A.resErr) out += '<div class="box bad">' + esc(A.resErr) + '</div>';
+  if (A.catMsg) out += '<div class="box info" style="margin:8px 10px">' + esc(A.catMsg) + '</div>';
+  if (A.loading) out += '<div class="empty">Ищу… Первый раз на этом устройстве список товаров загружается несколько секунд.</div>';
+  else if (!A.res) out += '<div class="empty">Введите название или артикул, отметьте нужные товары (можно из разных поисков), затем «Оформить выбранные».</div>';
+  else if (!A.res.items.length) out += '<div class="empty">' + (A.res.catalog_size ? 'Ничего не найдено. Если товар новый, добавьте его в лист «Товары» рабочей таблицы: кабинет подхватит его сам в течение получаса или сразу по кнопке.' : 'Каталог пуст: кабинет не смог прочитать «Товары» рабочей таблицы. Проверьте, что в меню тестовой таблицы указана рабочая таблица.') + (A.res.local ? '<div style="margin-top:12px"><button class="btn" data-act="catref"' + (A.catBusy ? ' disabled' : '') + '>' + (A.catBusy ? 'Обновляю, до 20 секунд…' : '⟳ Обновить каталог') + '</button></div>' : '') + '</div>';
+  else {
+    if (A.res.items.some(function (x) { return !x.kx; })) out += '<div class="meta" style="padding:6px 14px">Остаток: «кабинет» — по журналу кабинета; «справка» — число из рабочей таблицы, только для сведения.</div>';
+    if (A.res.local) out += '<div class="meta" style="padding:6px 14px">Найдено: ' + A.res.total + (A.res.total > 40 ? ', показаны первые 40 (уточните запрос)' : '') + '. Цены и остатки на ' + esc(L.tsT(SNAP ? SNAP.built : Date.now())) + '</div>';
+    A.res.items.forEach(function (it) { var on = it.sku in A.sel; out += itemCard(it, on); });
+  }
+  return out + '<div class="bar"><div class="sum">' + (nsel ? 'Выбрано <b>' + nsel + '</b> ' + plural(nsel, 'товар', 'товара', 'товаров') : 'Ничего не выбрано') + '</div>' + (nsel ? '<button class="btn sm" data-act="addclear">Снять</button>' : '') + '<button class="btn pri" data-act="addform"' + (nsel ? '' : ' disabled') + '>Оформить выбранные</button></div>' + navBar();
+}
+function nowMs() { return Date.now() + (S.add.skew || 0); }
+function tagCls(l) { return l === 'warn' ? ' warn' : l === 'bad' ? ' bad' : l === 'ok' ? ' ok' : ''; }
+function itemCard(it, on) {
+  var kx = it.kx, fx = L.facts(it, nowMs()), tags;
+  if (kx) tags = fx.map(function (f) { return '<span class="tag' + tagCls(f.lvl) + '">' + esc(f.t) + '</span>'; }).join('');
+  else tags = '<span class="tag">кабинет: ' + it.stock_cabinet + ' шт.</span>' + (it.stock_ref !== null && it.stock_ref !== undefined ? '<span class="tag">справка: ' + esc(it.stock_ref) + ' шт.</span>' : '') + (it.transit_total ? '<span class="tag warn">в пути ' + it.transit_total + ' шт.</span>' : '');
+  return '<div class="card' + (on ? ' sel' : '') + '" data-id="' + esc(it.sku) + '"><div class="r"><button class="cb" data-act="atog" aria-label="Выбрать">✓</button>' + th(it.photo || S.photoMap[it.sku]) + '<div class="inf" data-act="atog"><div class="nm">' + esc(it.title) + '</div><div class="meta">' + esc([it.variant, it.article ? 'арт. ' + it.article : '', 'ID ' + it.sku].filter(Boolean).join(' · ')) + '</div>' +
+    '<div class="tags">' + tags + '</div><div style="display:flex;gap:6px;margin-top:6px"><button class="btn sm" data-act="ext" data-u="' + esc(L.wbUrl(it.title + ' ' + (it.variant || ''))) + '">Найти на WB</button><button class="btn sm" data-act="ext" data-u="' + esc(L.ozUrl(it.title + ' ' + (it.variant || ''))) + '">Найти на Ozon</button></div></div></div>' +
+    (it.transit_free > 0 && !kx ? '<div class="msg" style="color:var(--warn)">⚠ Уже заказано без привязки к заказу: ' + it.transit_free + ' шт. Проверьте «В пути», чтобы не купить повторно.</div>' : '') + '</div>';
+}
+function advHtml(r) {
+  if (!r.kx) return '';
+  var adv = L.advise(r, S.add.tiers, r.qty, r.price, nowMs()), h = '';
+  adv.items.forEach(function (x) { h += '<div class="adv ' + (x.lvl || 'info') + '">' + (x.lvl === 'bad' ? '⛔ ' : x.lvl === 'warn' ? '⚠ ' : x.lvl === 'ok' ? '✅ ' : '') + esc(x.t) + '</div>'; });
+  if (adv.loss) h += '<label class="adv bad" style="display:block"><input type="checkbox" data-f="ack"' + (r.ack ? ' checked' : '') + '> Всё равно закупаю (в убыток)</label>';
+  return h;
+}
+function addToForm() {
+  var A = S.add, have = {}; A.rows.forEach(function (r) { have[r.sku + '|' + (r.batch ? r.id : '')] = 1; });
+  Object.keys(A.sel).forEach(function (sku) { if (!A.rows.some(function (r) { return r.sku === sku; })) { var it = A.sel[sku]; A.rows.push({ id: L.newKey('r'), sku: sku, title: it.title, variant: it.variant, article: it.article, photo: it.photo, qty: '1', price: '', eta: '', batch: false, tf: it.transit_free, kx: it.kx || null, transit_total: it.transit_total || 0, ack: false }); } });
+  A.rows = A.rows.filter(function (r) { return r.batch || r.sku in A.sel; });
+  A.step = 'form'; draw(); window.scrollTo(0, 0);
+  loadSnap().catch(function () {  });
+}
+function addErr() { var A = S.add; return L.addCheck(A.rows, { eta: A.eta, unknown: A.unknown }, today(), !!(A.supplier === 'Другой' ? A.other.trim() : A.supplier), A.tiers, nowMs()); }
+function drawAddForm() {
+  var A = S.add, c = addErr(), out = topbar('Оформить закупку');
+  out += '<div class="pad"><span class="lab">Общий поставщик</span><div class="radio">' + ['WB', 'Ozon', 'Другой'].map(function (s) { return '<label><input type="radio" name="asup" value="' + s + '"' + (A.supplier === s ? ' checked' : '') + '><span>' + (s === 'WB' ? 'WB (Wildberries)' : s) + '</span></label>'; }).join('') + '</div><div id="aothbox" class="' + (A.supplier === 'Другой' ? '' : 'hide') + '"><input type="text" id="aoth" placeholder="Название поставщика" value="' + esc(A.other) + '"></div>' +
+    '<span class="lab">Общая ожидаемая дата получения</span><input type="date" id="aeta" value="' + esc(A.eta) + '"' + (A.unknown ? ' disabled' : '') + '><label style="display:block;margin-top:8px"><input type="checkbox" id="aunk"' + (A.unknown ? ' checked' : '') + '> Дата неизвестна</label>';
+  c.general.forEach(function (g) { out += '<div class="msg">' + esc(g) + '</div>'; });
+  out += '</div>';
+  A.rows.forEach(function (r) {
+    var e = c.errs[r.id] || {}, sum = (!e.qty && !e.price && r.qty !== '' && r.price !== '') ? Number(r.qty) * Number(String(r.price).replace(',', '.')) : 0;
+    out += '<div class="card' + (c.errs[r.id] ? ' err' : '') + '" data-rid="' + esc(r.id) + '"><div class="r">' + th(r.photo || S.photoMap[r.sku]) + '<div class="inf"><div class="nm">' + esc(r.title) + (r.batch ? ' <span class="tag warn">ещё партия</span>' : '') + '</div><div style="display:flex;gap:6px;margin:4px 0"><button class="btn sm" data-act="ext" data-u="' + esc(L.wbUrl(r.title + ' ' + (r.variant || ''))) + '">Найти на WB</button><button class="btn sm" data-act="ext" data-u="' + esc(L.ozUrl(r.title + ' ' + (r.variant || ''))) + '">Найти на Ozon</button></div><div class="meta">' + esc([r.variant, r.article ? 'арт. ' + r.article : ''].filter(Boolean).join(' · ')) + '</div>' + (r.tf > 0 && !r.kx ? '<div class="msg" style="color:var(--warn)">⚠ Уже заказано без привязки: ' + r.tf + ' шт.</div>' : '') + '</div></div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><span class="lab">Количество</span><input type="text" inputmode="numeric" data-f="qty" value="' + esc(r.qty) + '"><div class="msg" data-e="qty">' + esc(e.qty || '') + '</div></div><div><span class="lab">Цена за штуку, ₸ (со всеми расходами)</span><input type="text" inputmode="decimal" data-f="price" value="' + esc(r.price) + '">' + lastHtml(r.last) + '<div class="msg" data-e="price">' + esc(e.price || '') + '</div></div></div><div class="advbox" data-w="1">' + advHtml(r) + '</div><div class="msg" data-e="ack">' + esc(e.ack || '') + '</div>' +
+      '<span class="lab">Своя дата (если отличается от общей)</span><input type="date" data-f="eta" value="' + esc(r.eta) + '"><div class="msg" data-e="eta">' + esc(e.eta || '') + '</div><div class="meta" style="margin-top:6px">Сумма строки: <b data-s="1">' + L.fm(sum) + '</b></div>' +
+      '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm" data-act="abatch">+ Ещё партия</button><button class="btn sm" data-act="adel">Удалить</button></div></div>';
+  });
+  out += '<div style="padding:0 10px"><button class="btn wide" data-act="amore">+ Добавить товары</button></div>';
+  return out + '<div class="bar"><div class="sum">Итого: <b id="atot">' + L.fm(c.sum) + '</b><div class="meta" id="acnt">' + cntText(c) + '</div></div><button class="btn pri" data-act="areview"' + (c.invalid || c.general.length ? ' disabled' : '') + '>Проверить закупку</button></div>' + navBar();
+}
+function cntText(c) { return c.positions + ' поз., ' + c.pieces + ' шт.' + (c.profitRows ? ' · ожидаемая прибыль ≈ ' + L.fm(c.profit) + (c.profitRows < c.positions ? ' (по ' + c.profitRows + ' из ' + c.positions + ' поз.)' : '') : ''); }
+function updAdd() {
+  var A = S.add, c = addErr(); if (S.view !== 'add' || A.step !== 'form') return;
+  var t = document.getElementById('atot'), n = document.getElementById('acnt'), b = document.querySelector('[data-act="areview"]'); if (t) t.textContent = L.fm(c.sum); if (n) n.textContent = cntText(c); if (b) b.disabled = !!(c.invalid || c.general.length);
+  A.rows.forEach(function (r) { var card = document.querySelector('[data-rid="' + r.id + '"]'); if (!card) return; var e = c.errs[r.id] || {}; card.classList.toggle('err', !!c.errs[r.id]); ['qty', 'price', 'eta', 'ack'].forEach(function (f) { var m = card.querySelector('[data-e="' + f + '"]'); if (m) m.textContent = e[f] || ''; }); var wb = card.querySelector('[data-w]'); if (wb) { var ae = document.activeElement; if (!(ae && ae.getAttribute && ae.getAttribute('data-f') === 'ack' && wb.contains(ae))) wb.innerHTML = advHtml(r); } var s = card.querySelector('[data-s]'); if (s) s.textContent = L.fm((!e.qty && !e.price && r.qty !== '' && r.price !== '') ? Number(r.qty) * Number(String(r.price).replace(',', '.')) : 0); });
+}
+function drawAddReview() {
+  var A = S.add, c = addErr(), sup = A.supplier === 'Другой' ? A.other : A.supplier, out = topbar('Проверьте закупку');
+  out += '<div class="pad">' + (A.netErr ? '<div class="box bad"><h3>Результат не подтверждён</h3>' + esc(A.netErr) + '<br>Повтор безопасен: вторая закупка не создастся.</div>' : '') + '<div class="box info"><div class="big">' + c.positions + ' поз., ' + c.pieces + ' шт. = ' + L.fm(c.sum) + '</div>' + (c.profitRows ? 'Ожидаемая прибыль ≈ <b>' + L.fm(c.profit) + '</b>' + (c.profitRows < c.positions ? ' (по ' + c.profitRows + ' из ' + c.positions + ' поз.; по остальным нет данных о ценах Kaspi)' : '') + '<br>' : '') + 'Поставщик: <b>' + esc(sup) + '</b> · дата: <b>' + (A.unknown ? 'неизвестна' : A.eta ? L.fmtD(A.eta) : 'у каждой строки своя') + '</b></div>';
+  A.rows.forEach(function (r) { var q = Number(r.qty), p = Number(String(r.price).replace(',', '.')), av = r.kx ? L.advise(r, A.tiers, q, p, nowMs()) : null; out += '<div class="card"><div class="nm">' + esc(r.title) + (r.batch ? ' <span class="tag warn">ещё партия</span>' : '') + '</div><div class="meta">' + esc([r.variant, r.article ? 'арт. ' + r.article : ''].filter(Boolean).join(' · ')) + '</div><div class="tags"><span class="tag">' + q + ' шт. × ' + L.fm(p) + ' = <b>' + L.fm(q * p) + '</b></span><span class="tag">' + (r.eta ? L.fmtD(r.eta) : (A.unknown ? 'дата неизвестна' : A.eta ? L.fmtD(A.eta) : '—')) + '</span>' + (av && av.profit !== null ? '<span class="tag' + (av.loss ? ' bad' : av.low ? ' warn' : ' ok') + '">маржа ' + L.fm(av.profit) + ' (' + String(av.pct).replace('.', ',') + '%)' + (av.loss ? ', убыток' : '') + '</span>' : '') + '</div></div>'; });
+  out += '<div class="meta">Склад до приёмки не меняется. Название, вариант и артикул берутся из каталога на сервере.</div></div>';
+  return out + '<div class="bar"><button class="btn" data-act="aback"' + (A.busy ? ' disabled' : '') + '>Вернуться</button><button class="btn pri" style="flex:1" data-act="asave"' + (A.busy ? ' disabled' : '') + '>' + (A.busy ? 'Записываю…' : 'Сохранить закупку') + '</button></div>' + navBar();
+}
+function addSave() {
+  var A = S.add; if (A.busy) return; if (addErr().invalid || addErr().general.length) return; A.busy = true; A.netErr = ''; if (!A.key) A.key = L.newKey('pc');
+  var arg = { key: A.key, supplier: A.supplier === 'Другой' ? A.other.trim() : A.supplier, eta: A.unknown ? null : (A.eta || null), items: A.rows.map(function (r) { var o = { sku: r.sku, qty: Number(r.qty), price: Number(String(r.price).replace(',', '.')), batch: !!r.batch }; if (r.eta) o.eta = r.eta; return o; }) };
+  var rows = A.rows.map(function (x) { return { title: x.title, variant: x.variant, q: Number(x.qty), p: Number(String(x.price).replace(',', '.')) }; });
+  qPut({ key: A.key, fn: 'appPurchaseSave', arg: arg, rows: rows, at: Date.now() });
+  A.sent = A.key; A.result = null; A.summary = { rows: rows }; A.step = 'result'; A.busy = false; A.sel = {}; A.rows = []; A.key = ''; draw(); window.scrollTo(0, 0); qRun();
+}
+var Q_KEY = 'juma_queue', Q_BUSY = false, qT = null;
+function qList() { var q = ssGet(Q_KEY); return Array.isArray(q) ? q : []; }
+function qSave(q) { ssSet(Q_KEY, q.length ? q : null); }
+function qPut(it) { var q = qList(); if (!q.some(function (x) { return x.key === it.key; })) q.push(it); qSave(q); }
+function qPatch(key, p) { var q = qList(); q.forEach(function (x) { if (x.key === key) Object.keys(p).forEach(function (k) { x[k] = p[k]; }); }); qSave(q); }
+function qDrop(key) { qSave(qList().filter(function (x) { return x.key !== key; })); }
+function qShow() { var b = document.getElementById('qbox'); if (b) b.innerHTML = qInner(); if (S.view === 'add' && S.add.step === 'result') draw(); }
+function qRun() {
+  if (Q_BUSY || S.view === 'auth') return; clearTimeout(qT);
+  var it = qList().filter(function (x) { return !x.err; })[0]; if (!it) { qShow(); return; }
+  Q_BUSY = true; qShow();
+  call(it.fn, it.arg).then(function (r) {
+    Q_BUSY = false; qDrop(it.key); if (S.add.sent === it.key) S.add.result = r;
+    applyFresh(r.fresh); S.toast = '✅ Закупка записана: ' + r.purchase_id + ', ' + r.lines.length + ' поз.'; drawSafe(); qRun();
+  }).catch(function (e) {
+    Q_BUSY = false; if (S.view === 'auth') return; var n = (it.tries || 0) + 1, refused = /^(позиция|укажите|в закупке|неверный|количество)/i.test(e.message);
+    if (refused || n >= 4) { qPatch(it.key, { tries: n, err: e.message, refused: refused }); drawSafe(); qRun(); return; }
+    qPatch(it.key, { tries: n }); qShow(); qT = setTimeout(qRun, 2500 * n);
+  });
+}
+function drawSafe() { var a = document.activeElement; if (S.modal || (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))) { qShow(); return; } draw(); }
+function qInner() {
+  var q = qList(), h = '', wait = q.filter(function (x) { return !x.err; });
+  if (wait.length) h += '<div class="box info">⏳ Записываю ' + (wait.length > 1 ? 'закупки: ' + wait.length : 'закупку') + (wait[0].tries ? '. Связь прервалась, повторяю…' : '…') + ' Можно работать дальше.</div>';
+  q.forEach(function (x) { if (!x.err) return; h += '<div class="box bad" data-q="' + esc(x.key) + '"><h3>' + (x.refused ? 'Закупка НЕ записана' : 'Закупка не подтверждена') + '</h3>' + esc((x.rows || []).map(function (r) { return r.title + ' × ' + r.q; }).join('; ')) + '<div class="meta">' + esc(x.err) + '</div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm pri" data-act="qretry">Повторить</button>' + (x.ask ? '<button class="btn sm" data-act="qdrop">Да, убрать</button><span class="meta">' + (x.refused ? 'Закупка не записана и не появится.' : 'Сначала проверьте «В пути»: возможно, она уже записана.') + '</span>' : '<button class="btn sm" data-act="qask">Убрать</button>') + '</div></div>'; });
+  return h;
+}
+function byId() { var m = {}; S.rows.forEach(function (r) { m[r.line_id] = r; }); return m; }
+function rowHtml(r) {
+  var on = r.line_id in S.sel, v = S.sel[r.line_id], err = on ? L.recvError(v) : '', xtra = on && !err ? L.extraOf(v, r.left) : 0;
+  var due = L.bucketLabel(r, today()), parts = r.parts.length > 1;
+  var h = '<div class="card' + (on ? ' sel' : '') + (err ? ' err' : '') + '" data-id="' + esc(r.line_id) + '"><div class="r"><button class="cb" data-act="tog" aria-label="Выбрать">✓</button>' + th(r.photo) + '<div class="inf" data-act="tog">' +
+    '<div class="nm">' + esc(r.name) + '</div><div class="meta">' + esc([r.article ? 'арт. ' + r.article : '', r.supplier, r.purchase_id].filter(Boolean).join(' · ')) + '</div>' +
+    '<div class="tags"><span class="tag">Осталось ' + r.left + ' шт.</span><span class="tag' + (r.bucket === 'o' ? ' o' : '') + '">' + esc(due) + '</span><span class="tag ' + r.purpose + '">' + L.purposeLabel(r.purpose) + '</span></div>' + (r.orders && r.orders.length ? '<div class="meta">Заказы: ' + esc(r.orders.join(', ')) + '</div>' : '') + '</div></div>';
+  if (parts) h += '<details data-act="det"' + (S.open[r.line_id] ? ' open' : '') + '><summary>Поставки по датам (' + r.parts.length + ')</summary>' + r.parts.map(function (p) { return '<div class="li">' + p.qty + ' шт. — ' + (p.eta ? L.fmtD(p.eta) : 'дата неизвестна') + '</div>'; }).join('') + '<div class="meta">Закуплено ' + r.ordered + ' шт. × ' + L.fm(r.price) + ' = ' + L.fm(r.price * r.ordered) + '. Ранее принято: ' + r.received + ' из ' + r.ordered + '.</div></details>';
+  else h += '<div class="meta" style="margin-top:6px">Закуплено ' + r.ordered + ' шт. × ' + L.fm(r.price) + ' = <b>' + L.fm(r.price * r.ordered) + '</b> · принято ' + r.received + ' из ' + r.ordered + '</div>';
+  if (r.margins && r.margins.length) h += '<div class="meta" style="margin-top:4px"><b>Маржа по заказам</b>' + r.margins.map(function (g) { return '<div>№' + esc(g.kaspi_order) + ' · цена продажи <b>' + L.fm(g.revenue) + '</b> · маржа <b style="color:' + (g.margin < 0 ? 'var(--bad)' : 'inherit') + '">' + L.fm(g.margin) + ' (' + String(g.pct).replace('.', ',') + '%)</b>' + (g.qty > 1 ? ' × ' + g.qty + ' шт. = ' + L.fm(g.margin * g.qty) : '') + '</div>'; }).join('') + '</div>';
+  if (on) h += '<div class="qty"><div class="q"><button class="pm" data-act="dec" aria-label="Меньше">−</button><input inputmode="numeric" pattern="[0-9]*" value="' + esc(v) + '" data-act="inp" aria-label="Количество"><button class="pm" data-act="inc" aria-label="Больше">+</button></div><span class="of">из ' + r.left + '</span><button class="btn sm allb" data-act="all">Всё: ' + r.left + '</button></div>' + (err ? '<div class="msg">' + esc(err) + '</div>' : xtra ? '<div class="msg" style="color:var(--warn)">⚠ Больше заказанного на ' + xtra + ' шт.: на следующем шаге нужно подтвердить лишний товар</div>' : '');
+  h += '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm" data-act="editopen">✏ Изменить закупку</button><button class="btn sm" data-act="etaopen">Изменить дату</button><button class="btn sm" data-act="cancelopen">Не получил</button><button class="btn sm" data-act="delopen" style="color:var(--bad)">🗑 Удалить закупку</button></div>';
+  if (r.cancelled_orders && r.cancelled_orders.length) h += '<div class="box warn" style="margin:10px 0 0"><b>⚠ Заказ отменён: №' + esc(r.cancelled_orders.map(function (o) { return o.kaspi_order; }).join(', №')) + '</b><div style="margin-top:4px">Эта закупка была под него. Удалить закупку или оставить товар на складе?</div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm" data-act="delopen" style="color:var(--bad)">Удалить закупку</button><button class="btn sm pri" data-act="ackopen">Оставить на склад</button></div></div>';
+  return h + '</div>';
+}
+function drawList() {
+  var f = S.f, vis = L.filterRows(S.rows, f), c = L.counts(S.rows, f), t = L.totals(S.sel, byId());
+  var plan = L.selectAllPlan(S.rows, f, S.sel), h = '';
+  h += topbar('🚚 В пути · принять товары', '<input type="search" id="q" placeholder="Поиск: название, вариант, артикул, № закупки" value="' + esc(f.q) + '">' +
+    '<div class="chips">' + L.BUCKETS.map(function (b) { return '<button class="chip' + (f.bucket === b[0] ? ' on' : '') + '" data-act="bk" data-v="' + b[0] + '">' + b[1] + ' ' + c[b[0]] + '</button>'; }).join('') + '</div>' +
+    '<div class="row2"><select id="sup"><option value="">Все поставщики</option>' + (S.suppliers || []).map(function (s) { return '<option' + (s === f.supplier ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select><button class="btn sm" data-act="reload">⟳ Обновить</button></div>');
+  h += pendBox();
+  S.notes.forEach(function (n) { h += '<div class="box warn">' + esc(n) + '</div>'; });
+  if (S.error) h += '<div class="box bad"><h3>Не удалось загрузить</h3>' + esc(S.error) + '<div style="margin-top:8px"><button class="btn sm" data-act="reload">Повторить</button></div></div>';
+  else if (S.loading && !S.rows.length) h += '<div class="empty">Загрузка…</div>';
+  else if (!S.rows.length) h += '<div class="empty">Нечего принимать: все закупки получены.</div>';
+  else if (!vis.length) h += '<div class="empty">Ничего не найдено. Измените поиск или фильтр.</div>';
+  else {
+    if (plan.add.length) h += '<div class="sel-all"><button class="btn sm" data-act="selall">Выбрать все найденные (' + plan.add.length + ' поз., ' + plan.addPieces + ' шт.)</button><div style="margin-top:4px">Будут выбраны только показанные по текущему фильтру' + (f.q ? ' и поиску «' + esc(f.q) + '»' : '') + (f.supplier ? ', поставщик ' + esc(f.supplier) : '') + '. Количество — всё оставшееся.</div></div>';
+    else if (vis.length) h += '<div class="sel-all">Все показанные позиции уже выбраны (' + vis.length + ').</div>';
+    var shown = vis.slice(0, S.shown), last = '';
+    shown.forEach(function (r) { if (r.bucket !== last) { last = r.bucket; h += '<div class="grp ' + r.bucket + '">' + L.groupName(r.bucket) + '</div>'; } h += rowHtml(r); });
+    if (vis.length > shown.length) h += '<div style="text-align:center;padding:12px"><button class="btn" data-act="more">Показать ещё (' + (vis.length - shown.length) + ')</button></div>';
+  }
+  h += '<div class="bar"><div class="sum">' + (t.positions ? 'Выбрано <b>' + t.positions + '</b> поз., <b>' + t.pieces + '</b> шт.' + (t.invalid ? '<div class="msg">Исправьте количество: ' + t.invalid + '</div>' : '') : 'Ничего не выбрано') + '</div>' +
+    (t.positions ? '<button class="btn sm" data-act="clear">Снять</button>' : '') + '<button class="btn pri" data-act="review"' + (t.positions && !t.invalid ? '' : ' disabled') + '>Принять выбранное</button></div>';
+  return h + navBar();
+}
+function drawReview() {
+  var rv = S.review, h = topbar('Проверка приёмки') + '<div class="pad"><div class="big">' + rv.items.length + ' поз., ' + rv.pieces + ' шт.</div>';
+  h += '<span class="lab">Дата приёмки</span><input type="date" id="rdate" value="' + esc(rv.date) + '" max="' + esc(today()) + '"><div class="msg" id="e-rdate">' + esc(L.dateErr(rv.date, today(), true) || (rv.date > today() ? 'Дата не может быть в будущем' : '')) + '</div>';
+  if (rv.busy) h += '<div class="box warn">Записываю… не закрывайте экран.</div>';
+  if (rv.netErr) h += '<div class="box bad"><h3>Результат не подтверждён</h3>' + esc(rv.netErr) + '<br>Повтор безопасен: тот же пакет не создаст второй приход.</div>';
+  rv.items.forEach(function (it) { h += '<div class="card"><div class="nm">' + esc(it.name) + '</div><div class="meta">' + esc([it.article ? 'арт. ' + it.article : '', it.supplier, it.purchase_id].filter(Boolean).join(' · ')) + '</div><div class="tags"><span class="tag">Принять <b>' + it.qty + '</b> из ' + it.left + '</span><span class="tag ' + (it.qty !== it.left ? 'warn' : 'ok') + '">' + (it.qty > it.left ? 'лишняя ' + (it.qty - it.left) + ' шт. по той же цене ' + L.fm(it.price) : it.qty < it.left ? 'останется ждать ' + (it.left - it.qty) : 'позиция будет получена полностью') + '</span><span class="tag ' + it.purpose + '">' + L.purposeLabel(it.purpose) + '</span></div></div>'; });
+  var xs = rv.items.filter(function (i) { return i.qty > i.left; });
+  if (xs.length) h += '<div class="box warn"><h3>Принимаете больше, чем заказано</h3>' + xs.map(function (i) { return '<div class="li"><b>' + esc(i.name) + '</b>: заказано (осталось получить) ' + i.left + ', принимаете ' + i.qty + ' — лишняя ' + (i.qty - i.left) + ' шт. по той же цене ' + L.fm(i.price) + ' (' + L.fm((i.qty - i.left) * i.price) + '). Закупка сама станет больше.</div>'; }).join('') + '<label style="display:block;margin-top:8px"><input type="checkbox" id="rxok"' + (rv.extraOk ? ' checked' : '') + '> Да, лишний товар получен, записать его по этой цене</label></div>';
+  if (rv.pv && rv.pv.length) {
+    h += '<div class="box info"><h3>Распределение по клиентским заказам</h3><div class="meta">Порядок по умолчанию: ближайший срок Kaspi первым, при равенстве более ранний заказ. Стрелками можно изменить, какому заказу достанется полученный товар в первую очередь. Это ваш внутренний порядок учёта: даты и статусы Kaspi он не меняет.</div>';
+    rv.pv.forEach(function (p) {
+      var rows = p.all_orders || [], edited = !!(rv.dist && rv.dist[p.sku] && rv.dist[p.sku].length);
+      h += '<div class="dist" data-sku="' + esc(p.sku) + '"><b>' + esc(p.name) + '</b> — принимаем ' + p.received + ' шт. <span class="tag ' + (edited || p.manual ? 'warn' : '') + '">' + (edited ? 'порядок изменён вами' : p.manual ? 'ручной порядок сохранён ранее' : 'по срокам Kaspi') + '</span>';
+      if (p.dist_error) h += '<div class="msg">' + esc(p.dist_error) + '</div>';
+      if (!rows.length) h += '<div class="l">Открытых заказов нет: товар свободен</div>';
+      rows.forEach(function (o, i) {
+        h += '<div class="l" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:150px">' + (i + 1) + '. Заказ №' + esc(o.kaspi_order) + ' (срок ' + L.shortD(o.deadline) + '): ' + o.before + ' → <b>' + o.after + '</b> из ' + o.need + (o.ready ? ' ✅' : '') + '</span>' +
+          (rows.length > 1 ? '<button class="btn sm" data-act="dmove" data-sku="' + esc(p.sku) + '" data-code="' + esc(o.order) + '" data-dir="-1"' + (i === 0 ? ' disabled' : '') + ' aria-label="Выше">▲</button><button class="btn sm" data-act="dmove" data-sku="' + esc(p.sku) + '" data-code="' + esc(o.order) + '" data-dir="1"' + (i === rows.length - 1 ? ' disabled' : '') + ' aria-label="Ниже">▼</button>' : '') + '</div>';
+      });
+      h += '<div class="l">Свободно после приёмки: ' + p.free_after + ' шт.</div>' + ((edited || p.manual) && rows.length > 1 ? '<button class="btn sm" data-act="dreset" data-sku="' + esc(p.sku) + '">Вернуть порядок по срокам</button>' : '') + '</div>';
+    });
+    h += '</div>';
+  }  h += '<div class="meta">Приход запишется в таблицу один раз. Неполученный остаток останется в пути.</div></div>';
+  return h + '<div class="bar"><button class="btn" data-act="back2"' + (rv.busy ? ' disabled' : '') + '>Вернуться к выбору</button><button class="btn pri" style="flex:1" data-act="confirm"' + (rv.busy || rv.date > today() || (xs.length && !rv.extraOk) ? ' disabled' : '') + '>' + (rv.netErr ? 'Повторить запись' : 'Подтвердить приёмку') + '</button></div>' + navBar();
+}
+function drawResult() {
+  var d = S.result, sm = d.summary, by = {}; S.rows.forEach(function (r) { by[r.line_id] = r; }); var nm = function (id) { return (d.names || {})[id] || (by[id] && by[id].name) || id; };
+  var okR = d.results.filter(function (r) { return r.status === 'ok' || r.status === 'already'; }), bad = d.results.filter(function (r) { return !(r.status === 'ok' || r.status === 'already'); });
+  var h = topbar('Результат приёмки') + '<div class="pad">';
+  if (okR.length) h += '<div class="box ok"><div class="big">✅ Принято ' + sm.positions + ' поз., ' + sm.pieces + ' шт.</div>' + (sm.extra_pieces ? 'Из них больше заказанного: ' + sm.extra_pieces + ' шт. (закупка увеличена, цена прежняя).<br>' : '') + 'Полностью получено закупок: ' + sm.purchases_full.length + (sm.purchases_waiting.length ? '; по ' + sm.purchases_waiting.length + ' закупкам ещё ожидаются товары.' : '.') + '</div>';
+  if (bad.length) h += '<div class="box bad"><h3>Не записано: ' + bad.length + ' поз.</h3>' + bad.map(function (r) { return '<div class="li"><b>' + esc(nm(r.line_id)) + '</b><br>' + esc(r.message || r.status) + (r.left !== undefined ? ' (сейчас осталось: ' + r.left + ')' : '') + '</div>'; }).join('') + '<div style="margin-top:8px"><button class="btn pri sm" data-act="retryBad">Повторить только незаписанные</button></div></div>';
+  var k = d.kaspi || { ready: [], partial: [], check: [] };
+  if (k.ready.length) h += '<div class="box warn"><h3>Теперь: отметьте «Прибыл» в Kaspi</h3>Предзаказы, по которым получено всё: ' + k.ready.map(function (o) { return '№' + esc(o.order); }).join(', ') + '<br><span class="meta">Кабинет статус в Kaspi сам не меняет. После отметки подтвердите её в «Требует внимания».</span>' + (isMobile() ? '' : '<div style="margin-top:8px"><button class="btn sm out" data-act="kaspicab">Перейти в кабинет Kaspi</button></div>') + '</div>';
+  if (k.partial.length) h += '<div class="box"><h3>Предзаказы пока не полностью</h3>' + k.partial.map(function (o) { return '№' + esc(o.order) + ': получено ' + o.got + ' из ' + o.qty; }).join('<br>') + '<br><span class="meta">Пока «Прибыл» не отмечайте.</span></div>';
+  if (k.check.length) h += '<div class="box warn"><h3>Тип заказа не подтверждён — проверьте</h3>' + k.check.map(function (o) { return '№' + esc(o.order); }).join(', ') + '<br><span class="meta">Kaspi не передал признак предзаказа. Если это предзаказ, отметьте «Прибыл» в Kaspi сами.</span></div>';
+  if (okR.length) h += '<details><summary>Подробности (' + okR.length + ')</summary>' + okR.map(function (r) { return '<div class="li">' + esc(nm(r.line_id)) + ' — ' + r.qty + ' шт.' + (r.status === 'already' ? ' <span class="meta">(было записано ранее этим же пакетом)</span>' : '') + (r.left_after > 0 ? ', осталось ждать ' + r.left_after : ', закупка получена') + '</div>'; }).join('') + '</details>';
+  h += '<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn pri" data-act="newrec">Принять ещё</button><button class="btn" data-act="nav" data-v="attention">⚠️ Требует внимания</button><button class="btn" data-act="nav" data-v="history">📜 История</button></div><div class="meta" style="margin-top:10px">В чат бота отправлена одна итоговая карточка.</div></div>';
+  return h + navBar();
+}
+function startReview() {
+  var by = byId(), items = Object.keys(S.sel).map(function (id) { var r = by[id]; return r ? { line_id: id, qty: Number(S.sel[id]), name: r.name, article: r.article, supplier: r.supplier, purchase_id: r.purchase_id, left: r.left, purpose: r.purpose, price: r.price } : null; }).filter(Boolean);
+  S.review = { key: L.newKey('mb'), items: items, pieces: items.reduce(function (s, i) { return s + i.qty; }, 0), busy: false, netErr: '', date: today(), pv: null, dist: {}, extraOk: false }; S.screen = 'review'; S.view = 'review'; draw(); window.scrollTo(0, 0);
+  refreshPv();
+}
+function refreshPv() {
+  var rv = S.review; if (!rv) return;
+  return call('appReceivePreview', { items: rv.items.map(function (i) { return { line_id: i.line_id, qty: i.qty }; }), distribution: rv.dist }).then(function (pv) { if (S.review === rv) { rv.pv = pv; if (S.view === 'review') draw(); } }).catch(function () {  });
+}
+function sendReceive(rv) {
+  rv.busy = true; rv.netErr = '';
+  var arg = { key: rv.key, confirmExtra: rv.items.filter(function (i) { return i.qty > i.left; }).map(function (i) { return i.line_id; }), date: rv.date && rv.date !== today() ? rv.date : null, distribution: Object.keys(rv.dist || {}).length ? rv.dist : null, items: rv.items.map(function (i) { return { line_id: i.line_id, qty: i.qty }; }), names: rv.items.reduce(function (m, i) { m[i.line_id] = i.name; return m; }, {}) };
+  lsSet({ kind: 'receive', fn: 'appReceive', arg: arg }); S.pending = lsGet(); draw();
+  call('appReceive', arg).then(function (d) {
+    lsSet(null); S.pending = null; rv.busy = false; S.result = d; S.view = 'result';
+    d.results.forEach(function (r) { if (r.status === 'ok' || r.status === 'already') delete S.sel[r.line_id]; });
+    if (!applyFresh(d.fresh)) { S.home = null; loadTransit(true); } draw(); window.scrollTo(0, 0);
+  }).catch(function (e) { rv.busy = false; rv.netErr = e.message; if (/заказы по товару изменились/.test(e.message)) { rv.dist = {}; rv.netErr = e.message + ' Порядок сброшен к порядку по срокам.'; refreshPv(); } draw(); });
+}
+function resume() {
+  var p = lsGet(); if (!p || !p.fn) { S.pending = null; draw(); return; }
+  call(p.fn, p.arg).then(function (d) {
+    lsSet(null); S.pending = null;
+    if (p.kind === 'receive') { S.result = d; S.view = 'result'; S.home = null; loadTransit(true); }
+    else if (p.kind === 'add') { S.add.result = d; S.add.step = 'result'; S.add.sel = {}; S.add.rows = []; S.view = 'add'; S.home = null; }
+    else if (p.kind === 'buy' && d.ok) { S.buy = S.buy || { sku: p.arg.sku, it: { photo: '', title: p.arg.sku, variant: '', article: '', missing: p.arg.qty }, qty: String(p.arg.qty) }; S.buy.result = d; S.buy.supplierName = p.arg.supplier; S.buy.step = 'result'; S.view = 'buy'; }
+    else { S.error = d && d.message ? d.message : 'Операция не выполнена: данные изменились. Проверьте списки.'; S.view = 'home'; }
+    draw();
+  }).catch(function (e) { S.error = e.message; draw(); });
+}
+function cardHtml(c) {
+  var cls = c.type === 'risk' ? 'risk' : c.type === 'ready' || c.type === 'zamler' ? 'good' : 'warn';  var h = '<div class="card ' + cls + '" data-cid="' + esc(c.id) + '"><div class="nm" style="font-size:15px">' + (c.type === 'risk' ? '⚠ ' : c.type === 'overdue' ? '⏰ ' : c.type === 'ready' ? '✅ ' : c.type === 'zamler' ? '🚚 ' : '⏳ ') + esc(c.type === 'short' && c.buy_needed === 0 ? 'Ждём поставку' : L.cardTitle(c.type)) + (c.test ? ' <span class="tag">ТЕСТ</span>' : '') + '</div>' +
+    '<div class="r" style="margin-top:8px">' + th(c.photo) + '<div class="inf"><div class="nm">' + esc(c.title) + '</div><div class="meta">' + esc([c.variant, c.article ? 'арт. ' + c.article : ''].filter(Boolean).join(' · ')) + '</div>' +
+    '<div class="tags"><span class="tag">' + (c.qty || c.left) + ' шт.</span>' + (c.supplier ? '<span class="tag">' + esc(c.supplier) + '</span>' : '') + (c.purchase_id ? '<span class="tag">закупка ' + esc(c.purchase_id) + '</span>' : '') + (c.kaspi_order ? '<span class="tag">заказ №' + esc(c.kaspi_order) + '</span>' : '') + '</div></div></div>' +
+    '<div style="margin-top:8px;font-size:14.5px">' + esc(c.reason) + '</div>';
+  var dates = []; if (c.eta) dates.push('Поставка: ' + L.fmtD(c.eta)); if (c.arrival_day) dates.push('Прибытие' + (c.arrival_derived ? ' (расчётное: передача − 1 день)' : '') + ': ' + L.fmtD(c.arrival_day)); if (c.deadline_kaspi) dates.push('Срок передачи Kaspi: ' + L.fmtD(c.deadline_kaspi)); if (c.delivery_kaspi) dates.push('Доставка клиенту: ' + L.fmtD(c.delivery_kaspi));
+  if (dates.length) h += '<div class="meta" style="margin-top:4px">' + esc(dates.join(' · ')) + '</div>';
+  if (c.composition && c.composition.length) h += '<details><summary class="meta">Состав заказа (' + c.composition.length + ')</summary>' + c.composition.map(function (x) { return '<div class="meta">' + (x.current ? '▶ ' : '') + esc(x.name) + ' × ' + x.qty + '</div>'; }).join('') + '</details>';
+  h += '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">';
+  if (c.type === 'overdue') h += '<button class="btn sm pri" data-act="attrecv">Принять</button><button class="btn sm" data-act="atteta">Изменить дату</button><button class="btn sm" data-act="attcancel">Не получил</button>';
+  else if (c.type === 'risk') h += '<button class="btn sm" data-act="atteta">Изменить дату поставки</button><button class="btn sm" data-act="attpurch">Открыть закупку</button>';
+  else if (c.type === 'short' && c.buy_needed === 0 && c.line_id) h += '<button class="btn sm" data-act="atteta">Изменить дату поставки</button><button class="btn sm" data-act="attpurch">Открыть закупку</button>';
+  else if (c.type === 'checkstock') h += '<button class="btn sm pri" data-act="nav" data-v="need">Товара нет: закупить</button>';
+  else if (c.type === 'short') h += '<button class="btn sm pri" data-act="nav" data-v="need">Нужно закупить</button>';
+  else if (c.type === 'ready') h += kaspiOpen(c.kaspi_order, 'нажмите «Прибыл»') + '<button class="btn sm pri" data-act="attarrived">Я отметил «Прибыл» в Kaspi</button>';
+  else if (c.type === 'zamler') h += '<div class="meta" style="width:100%">В Kaspi: «Упаковка» → подтвердите заказ и оформите накладные → «Передача» → распечатайте накладные, наклейте на упаковку и отнесите в Zamler по срокам Kaspi. Задача исчезнет сама, когда Zamler примет товар и заказ станет «Переданы на доставку» (кабинет увидит это при чтении заказов).</div>';
+  return h + '</div></div>';
+}
+function drawAtt() {
+  var d = S.att, out = topbar('Требует внимания');
+  if (S.attErr) return out + '<div class="box bad"><h3>Не удалось загрузить</h3>' + esc(S.attErr) + '<div style="margin-top:8px"><button class="btn sm" data-act="reload">Повторить</button></div></div>' + navBar();
+  if (!d) return out + '<div class="empty">Загрузка…</div>' + navBar();
+  out += syncLine(d.sync);
+  if (!d.cards.length) out += '<div class="empty">Задач нет.</div>';
+  d.cards.forEach(function (c) { out += cardHtml(c); });
+  return out + '<div class="meta" style="padding:8px 14px">Заказов: реальных ' + d.real_orders + ', тестовых ' + d.test_orders + '. Тестовые помечены «ТЕСТ».</div>' + navBar();
+}
+function drawHist() {
+  var d = S.hist, out = topbar('История закупок', '<input type="search" id="hq" placeholder="Поиск: товар, артикул, № закупки, поставщик" value="' + esc(S.histQ) + '">');
+  if (S.histErr) return out + '<div class="box bad"><h3>Не удалось загрузить</h3>' + esc(S.histErr) + '<div style="margin-top:8px"><button class="btn sm" data-act="reload">Повторить</button></div></div>' + navBar();
+  if (!d) return out + '<div class="empty">Загрузка…</div>' + navBar();
+  if (!d.purchases.length) out += '<div class="empty">' + (S.histQ ? 'Ничего не найдено.' : 'Завершённых закупок пока нет.') + '</div>';
+  d.purchases.forEach(function (p) {
+    var tag = p.outcome === 'received' ? '<span class="tag ok">Получено</span>' : p.outcome === 'cancelled' ? '<span class="tag bad">Отменено, не получено</span>' : '<span class="tag warn">Смешанно: получено ' + p.received_pieces + ' из ' + p.ordered_pieces + '</span>';
+    var names = p.lines.map(function (l) { return '<div class="li"><b>' + esc(l.name) + '</b><div class="meta">заказано ' + l.ordered + ' · получено ' + l.received + (l.cancelled || l.rejected ? ' · не получено ' + ((l.cancelled || 0) + (l.rejected || 0)) : '') + ' · цена ' + L.fm(l.price) + '</div><button class="btn sm" style="margin-top:6px" data-act="rebuy" data-p="' + esc(p.id) + '" data-l="' + esc(l.line_id) + '">🔁 Закупить снова</button></div>'; }).join('');
+    var more = p.lines.map(function (l) { var rc = (l.receipts || []).map(function (r) { return '<div class="meta">приёмка ' + L.tsD(r.ts) + ': ' + r.qty + ' шт.</div>'; }).join(''), ev = (l.events || []).map(function (e) { return '<div class="meta" style="color:var(--bad)">' + (e.kind === 'reject' ? 'отказ' : 'отмена') + ' ' + L.tsD(e.ts) + ': ' + e.qty + ' шт. — ' + esc(e.reason || 'причина не указана') + '</div>'; }).join(''); return (rc || ev) ? '<div class="li"><b>' + esc(l.name) + '</b>' + rc + ev + '</div>' : ''; }).join('');
+    out += '<div class="card"><div class="nm">' + esc(p.id) + ' · ' + esc(p.supplier) + '</div>' + names + '<div class="tags">' + tag + '<span class="tag">' + L.tsD(p.last_ts) + '</span><span class="tag">' + (p.outcome === 'cancelled' ? 'получено на 0 ₸' : 'получено на ' + L.fm(p.received_sum)) + '</span>' + (p.lost_pieces ? '<span class="tag bad">не получено ' + p.lost_pieces + ' шт.</span>' : '') + '</div>' +
+      (more ? '<details><summary>Приёмки и события</summary>' + more + '</details>' : '') + '</div>';
+  });
+  if (d.total > d.purchases.length) out += '<div class="meta" style="padding:8px 14px">Показаны последние ' + d.purchases.length + ' из ' + d.total + '. Уточните поиск.</div>';
+  return out + navBar();
+}
+function rebuy(pid, lid) {
+  var p = ((S.hist || {}).purchases || []).filter(function (x) { return x.id === pid; })[0], l = p && p.lines.filter(function (x) { return x.line_id === lid; })[0]; if (!l) return;
+  var std = p.supplier === 'WB' || p.supplier === 'Ozon', last = { price: l.price, sup: p.supplier, ts: p.created_ts }, need = ((S.need || {}).items || []).filter(function (x) { return x.sku === l.sku && x.missing > 0; })[0];
+  if (need) { openBuy(l.sku); S.buy.supplier = std ? p.supplier : 'Другой'; S.buy.other = std ? '' : p.supplier; S.buy.last = last; draw(); return; }
+  if (!SNAP) { S.toast = 'Загружаю список товаров, несколько секунд…'; draw(); loadSnap().then(function () { if (S.view === 'history' && SNAP) rebuy(pid, lid); }).catch(function () { S.toast = 'Список товаров не загрузился, повторите.'; draw(); }); return; }
+  var r = SNAP.items.filter(function (x) { return x[0] === l.sku; })[0], A = S.add; if (!r) { S.toast = 'Этого товара нет в каталоге кабинета. Найдите его через «Добавить закупку».'; draw(); return; }
+  var it = snapItem(r), had = A.rows.length; if (A.step === 'result') { A.result = null; }
+  if (!had) { A.supplier = std ? p.supplier : 'Другой'; A.other = std ? '' : p.supplier; A.eta = ''; A.unknown = false; A.sel = {}; }
+  A.sel[l.sku] = it; go('add'); addToForm();
+  var row = A.rows.filter(function (x) { return x.sku === l.sku; })[0]; if (row) { row.last = last; if (!row.price) row.qty = String(l.ordered || 1); }
+  if (had) S.toast = 'Товар добавлен к незаконченной закупке.'; draw();
+}
+function lastHtml(x) { return x ? '<div class="meta">В прошлый раз: <b>' + L.fm(x.price) + '</b>, ' + esc(x.sup) + ', ' + L.tsD(x.ts) + '</div>' : ''; }
+function modalHtml() {
+  var m = S.modal; if (!m) return '';
+  var h = '<div class="ovl"><div class="sheet">';
+  if (m.type === 'pause') {
+    h += '<h2>Пауза закупки</h2><div class="nm">' + esc(m.name) + '</div><div class="meta">Товар скроется из списка «Сегодня» на 10 дней, потом вернётся с напоминанием.</div><span class="lab">Причина</span><input type="text" id="m-reason" maxlength="80" list="m-rlist" value="' + esc(m.reason) + '" placeholder="например: нет на WB и Ozon"><datalist id="m-rlist"><option value="Нет на WB и Ozon"><option value="Нет у поставщика"><option value="Жду цену"></datalist>' + (m.err ? '<div class="msg">' + esc(m.err) + '</div>' : '') +
+      '<div class="box info" style="margin:10px 0 0;font-size:13.5px">' + (m.kind === 'restock' ? 'Пауза запишется и в «Товары» рабочей таблицы (только 3 ячейки этого товара: «Статус закупки», «Причина паузы», «Напомнить после»), чтобы утренний ценовой контроль её тоже учитывал. Кнопка «Отменить» после паузы снимет и их.' : 'Пауза запоминается здесь, в кабинете: в «Товары» рабочей таблицы она не пишется.') + '</div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-act="mclose">Отмена</button><button class="btn pri" style="flex:1" data-act="msave"' + (m.busy ? ' disabled' : '') + '>' + (m.busy ? 'Записываю…' : 'Поставить паузу') + '</button></div>';
+  } else if (m.type === 'card') {
+    var cd = m.data, row = m.row, ln = row ? L.todayLines(m.kind, row) : null;
+    h += '<div style="display:flex;gap:12px">' + th((cd && cd.photo) || (row && row.photo) || S.photoMap[m.sku]) + '<div style="flex:1;min-width:0"><div class="nm" style="font-size:16px">' + esc((cd && cd.name) || m.name) + '</div><div class="meta">ID ' + esc(m.sku) + '</div></div></div>';
+    if (ln) h += '<div class="box warn" style="margin:12px 0 0"><b>Вывод</b><div style="margin-top:4px">' + esc(ln.action) + '</div><div class="meta" style="margin-top:2px">' + esc(ln.facts) + '</div></div>';
+    if (m.err) h += '<div class="msg">' + esc(m.err) + '</div>';
+    else if (!cd) h += '<div class="empty">Загружаю данные товара…</div>';
+    else {
+      var fx = cd.kx ? L.facts({ kx: cd.kx, transit_total: cd.open_pieces || 0 }, Date.now() + ((cd.server_now || Date.now()) - Date.now())) : [];
+      if (fx.length) h += '<div class="tags" style="margin-top:12px">' + fx.map(function (f) { return '<span class="tag' + tagCls(f.lvl) + '">' + esc(f.t) + '</span>'; }).join('') + '</div>';
+      else h += '<div class="meta" style="margin-top:12px">Данных по товару в рабочей таблице нет.</div>';
+      if (cd.open && cd.open.length) h += '<div style="margin-top:12px;background:var(--chip);border-radius:12px;padding:10px 12px"><div class="meta">Уже заказано и в пути</div>' + cd.open.map(function (o) { return '<div style="font-size:15px;font-weight:600;margin-top:4px">' + o.left + ' шт. × ' + esc(L.fm(o.price)) + ' = ' + esc(L.fm(o.sum)) + '</div><div class="meta">' + esc(o.purchase_id) + (o.supplier ? ' · ' + esc(o.supplier) : '') + (o.eta ? ' · ' + L.fmtD(o.eta) : ' · дата неизвестна') + '</div>'; }).join('') + (cd.open.length > 1 ? '<div style="margin-top:6px;font-weight:700">Итого: ' + cd.open_pieces + ' шт. на ' + esc(L.fm(cd.open_sum)) + '</div>' : '') + '</div>';
+    }
+    var nmu = (cd && cd.name) || m.name, isK = /^\d{5,}$/.test(String(m.sku));
+    h += '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">' + (isK ? '<button class="btn pri" data-act="ext" data-u="' + esc(L.quantumUrl(m.sku)) + '">Открыть в Quantum</button><button class="btn out" data-act="ext" data-u="' + esc(L.kaspiUrl(m.sku)) + '">Открыть на Kaspi</button>' : '') + (m.kind === 'restock' || !isK ? '<button class="btn" data-act="ext" data-u="' + esc(L.wbUrl(nmu)) + '">Найти на WB</button><button class="btn" data-act="ext" data-u="' + esc(L.ozUrl(nmu)) + '">Найти на Ozon</button>' : '') + '<button class="btn" data-act="mclose">Закрыть</button></div>';
+  } else if (m.type === 'eta') {
+    h += '<h2>Изменить ожидаемую дату</h2><div class="nm">' + esc(m.name) + '</div><div class="meta">' + esc(m.supplier || '') + ' ' + esc(m.purchase_id || '') + ' · осталось ' + m.left + ' шт.</div><span class="lab">Новая дата</span><input type="date" id="m-eta" value="' + esc(m.eta) + '"><label style="display:block;margin-top:8px"><input type="checkbox" id="m-unk"' + (m.unknown ? ' checked' : '') + '> Дата неизвестна</label><span class="lab">Причина</span><select id="m-rsn">' + ['Задержка WB', 'Задержка Ozon', 'Другая причина', 'Неизвестно'].map(function (r) { return '<option' + (r === m.reason ? ' selected' : '') + '>' + r + '</option>'; }).join('') + '</select>' + (m.err ? '<div class="msg">' + esc(m.err) + '</div>' : '') + '<div class="meta" style="margin-top:6px">Дата изменится у всех оставшихся частей этой позиции. Срок в Kaspi это не меняет.</div>' +
+      '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-act="mclose">Отмена</button><button class="btn pri" style="flex:1" data-act="msave"' + (m.busy ? ' disabled' : '') + '>' + (m.busy ? 'Сохраняю…' : 'Сохранить дату') + '</button></div>';
+  } else if (m.type === 'edit') {
+    h += '<h2>Изменить закупку</h2><div class="nm">' + esc(m.name) + '</div><div class="meta">' + esc(m.purchase_id || '') + ' · принято ранее ' + m.received + ' из ' + m.ordered + ' · осталось получить ' + m.left + ' шт.</div>' +
+      '<span class="lab">Осталось получить, шт.</span><input type="text" inputmode="numeric" id="m-qty" value="' + esc(m.qty) + '"><span class="lab">Цена за штуку, ₸ (со всеми расходами)</span><input type="text" inputmode="decimal" id="m-price" value="' + esc(m.price) + '">' +
+      '<span class="lab">Ожидаемая дата получения' + (m.etaMixed ? ' (у частей разные даты; пусто — не менять)' : '') + '</span><input type="date" id="m-eta" value="' + esc(m.eta) + '"' + (m.unknown ? ' disabled' : '') + '><label style="display:block;margin-top:8px"><input type="checkbox" id="m-unk"' + (m.unknown ? ' checked' : '') + '> Дата неизвестна</label>' +
+      '<span class="lab">Поставщик (меняется у всей закупки ' + esc(m.purchase_id || '') + ')</span><input type="text" id="m-sup" list="m-suplist" maxlength="40" value="' + esc(m.sup) + '"><datalist id="m-suplist"><option value="WB"><option value="Ozon"></datalist>' + (m.err ? '<div class="msg">' + esc(m.err) + '</div>' : '') +
+      '<div class="meta" style="margin-top:8px">Правка действует только на непринятую часть: принятое остаётся по прежним количеству и цене. Отказ от остатка делается отдельной кнопкой «Не получил».</div>' +
+      '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-act="mclose">Отмена</button><button class="btn pri" style="flex:1" data-act="msave"' + (m.busy ? ' disabled' : '') + '>' + (m.busy ? 'Сохраняю…' : 'Сохранить изменения') + '</button></div>';
+  } else if (m.type === 'cancel') {
+    h += '<h2>Не получил / Отказался</h2><div class="nm">' + esc(m.name) + '</div><div class="meta">' + esc(m.supplier || '') + ' ' + esc(m.purchase_id || '') + ' · осталось ' + m.left + ' шт.</div><span class="lab">Сколько не получите</span><input type="text" inputmode="numeric" id="m-qty" value="' + esc(m.qty) + '"><span class="lab">Причина</span><select id="m-rc">' + [['supplier', 'Отмена поставщиком'], ['self', 'Отменил сам'], ['defect', 'Отказ из-за брака'], ['other', 'Другая причина']].map(function (r) { return '<option value="' + r[0] + '"' + (r[0] === m.rc ? ' selected' : '') + '>' + r[1] + '</option>'; }).join('') + '</select><span class="lab">Пояснение (необязательно)</span><input type="text" id="m-note" value="' + esc(m.note) + '">' + (m.err ? '<div class="msg">' + esc(m.err) + '</div>' : '') +
+      '<div class="box warn" style="margin:10px 0 0;font-size:13.5px">Количество уйдёт из ожидаемого, прихода на склад не будет. Полученную часть так отменить нельзя. Бракованный товар, оставшийся у вас, в этой версии отдельно не учитывается и в склад не зачисляется.</div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-act="mclose">Отмена</button><button class="btn pri" style="flex:1" data-act="msave"' + (m.busy ? ' disabled' : '') + '>' + (m.busy ? 'Записываю…' : 'Подтвердить') + '</button></div>';
+  } else if (m.type === 'pinset') {
+    h += '<h2>ПИН-код для входа</h2><div class="meta">Ровно 4 цифры. Они нужны, когда кабинет открывается не из бота (например, в Telegram на компьютере).</div><span class="lab">Новый ПИН</span><input id="m-pin1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"><span class="lab">Повторите ПИН</span><input id="m-pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">' + (m.err ? '<div class="msg">' + esc(m.err) + '</div>' : '') + '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-act="mclose">Отмена</button><button class="btn pri" style="flex:1" data-act="msave"' + (m.busy ? ' disabled' : '') + '>' + (m.busy ? 'Сохраняю…' : 'Сохранить ПИН') + '</button></div>';
+  } else if (m.type === 'delete') {
+    h += '<h2>Удалить закупку?</h2><div class="nm">' + esc(m.name) + '</div><div class="meta">' + esc(m.supplier || '') + ' ' + esc(m.purchase_id || '') + ' · будет удалено ' + m.left + ' шт. (то, что ещё не получено)</div><span class="lab">Почему удаляете</span><select id="m-rc">' + [['removed', 'Записал по ошибке / не стал покупать'], ['removed_other', 'Купил в другом месте (запишу новую закупку)']].map(function (r) { return '<option value="' + r[0] + '"' + (r[0] === m.rc ? ' selected' : '') + '>' + r[1] + '</option>'; }).join('') + '</select>' + (m.err ? '<div class="msg">' + esc(m.err) + '</div>' : '') +
+      '<div class="box warn" style="margin:10px 0 0;font-size:13.5px">Деньги по закупке не ждём, на склад ничего не придёт. Уже принятое не затрагивается. Если заказы клиентов были закреплены за этой закупкой, они снова появятся в «Нужно закупить». В истории запись останется.</div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-act="mclose">Не удалять</button><button class="btn pri" style="flex:1;background:var(--bad)" data-act="msave"' + (m.busy ? ' disabled' : '') + '>' + (m.busy ? 'Удаляю…' : 'Да, удалить закупку') + '</button></div>';
+  } else if (m.type === 'ack') {
+    h += '<h2>Оставить товар на складе?</h2><div class="nm">' + esc(m.name) + '</div><div class="meta">' + esc(m.supplier || '') + ' ' + esc(m.purchase_id || '') + ' · ' + m.left + ' шт.</div><div class="box info" style="margin:10px 0">Закупка останется как есть, товар придёт на склад. Предупреждение про отменённый заказ исчезнет.</div>' + (m.err ? '<div class="msg">' + esc(m.err) + '</div>' : '') + '<div style="display:flex;gap:8px"><button class="btn" data-act="mclose">Отмена</button><button class="btn pri" style="flex:1" data-act="msave"' + (m.busy ? ' disabled' : '') + '>Да, оставить</button></div>';
+  } else if (m.type === 'link') {
+    h += '<h2>Привязать свободный товар</h2><div class="nm">' + esc(m.it.title) + '</div><div class="meta">Закупка ' + esc(m.fl.purchase_id) + ' · ' + esc(m.fl.supplier) + ' · свободно ' + m.fl.free + ' шт.</div><span class="lab">К заказу</span><select id="m-ord">' + m.it.orders.map(function (o) { return '<option value="' + esc(o.code) + '"' + (o.code === m.order ? ' selected' : '') + '>№' + esc(o.kaspi_order) + ' — нужно ' + o.missing + ' шт., срок ' + L.shortD(o.deadline) + '</option>'; }).join('') + '</select><span class="lab">Сколько привязать</span><input type="text" inputmode="numeric" id="m-qty" value="' + esc(m.qty) + '">' + (m.err ? '<div class="msg">' + esc(m.err) + '</div>' : '') + '<div class="meta" style="margin-top:6px">Это связь, а не новая закупка: количество не увеличивается.</div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-act="mclose">Отмена</button><button class="btn pri" style="flex:1" data-act="msave"' + (m.busy ? ' disabled' : '') + '>Привязать</button></div>';
+  } else if (m.type === 'arrived') {
+    h += '<h2>«Прибыл» отмечен в Kaspi?</h2><div class="nm">' + esc(m.card.title) + '</div><div class="meta">Заказ №' + esc(m.card.kaspi_order) + '</div><div class="box info" style="margin:10px 0">Это запишет ваше подтверждение отдельно от данных Kaspi. В Kaspi ничего не меняется. Данные Kaspi отметки «Прибыл» не показывают, поэтому подтверждение нужно от вас.</div>' + (m.err ? '<div class="msg">' + esc(m.err) + '</div>' : '') + '<div style="display:flex;gap:8px"><button class="btn" data-act="mclose">Отмена</button><button class="btn pri" style="flex:1" data-act="msave"' + (m.busy ? ' disabled' : '') + '>Да, отметил</button></div>';
+  }
+  return h + '</div></div>';
+}
+function modalFromRow(type, r) { return { type: type, line_id: r.line_id, name: r.name, supplier: r.supplier, purchase_id: r.purchase_id, left: r.left, eta: '', unknown: false, reason: 'Неизвестно', qty: String(r.left), rc: 'supplier', note: '', busy: false, err: '', key: L.newKey(type === 'eta' ? 'de' : type === 'ack' ? 'ak' : 'cx') }; }
+function editFromRow(r) {
+  var etas = {}; (r.parts || []).forEach(function (p) { etas[p.eta || ''] = 1; }); var keys = Object.keys(etas), one = keys.length === 1 ? keys[0] : null;
+  return { type: 'edit', line_id: r.line_id, name: r.name, supplier: r.supplier, purchase_id: r.purchase_id, left: r.left, received: r.received || 0, ordered: r.ordered || r.left, qty: String(r.left), price: String(r.price), sup: r.supplier || '', supOrig: r.supplier || '', eta: one || '', eta0: one || '', unknown: keys.length === 1 && one === '', unk0: keys.length === 1 && one === '', etaMixed: keys.length > 1, busy: false, err: '', key: L.newKey('ed') };
+}
+function modalSave() {
+  var m = S.modal; if (!m || m.busy) return;
+  var fn, arg, done;
+  if (m.type === 'pause') {
+    m.reason = ((document.getElementById('m-reason') || {}).value || '').trim(); if (!m.reason) { m.err = 'Укажите причину паузы'; draw(); return; }
+    fn = 'appTodayMark'; arg = { kind: m.kind, sku: m.sku, state: 'pause', reason: m.reason };
+  } else if (m.type === 'edit') {
+    m.qty = ((document.getElementById('m-qty') || {}).value || '').trim(); m.price = ((document.getElementById('m-price') || {}).value || '').trim(); m.eta = (document.getElementById('m-eta') || {}).value || ''; m.unknown = !!(document.getElementById('m-unk') || {}).checked; m.sup = ((document.getElementById('m-sup') || {}).value || '').trim();
+    var ee = L.numErr(m.qty, 'количество', true) || L.numErr(m.price, 'цену') || (!m.sup ? 'Укажите поставщика' : m.sup.length > 40 ? 'Поставщик: не больше 40 знаков' : '');
+    var etaArg; if (!ee) { if (m.unknown) { if (!m.unk0) etaArg = null; } else if (m.eta) { if (m.eta !== m.eta0 || m.etaMixed) { ee = L.dateErr(m.eta, today()); etaArg = m.eta; } } else if (!m.etaMixed) ee = 'Укажите дату или отметьте «Дата неизвестна»'; }
+    if (ee) { m.err = ee; draw(); return; }
+    fn = 'appPurchaseEdit'; arg = { key: m.key, line_id: m.line_id, expect_left: m.left, qty: Number(m.qty), price: Number(m.price.replace(',', '.')) }; if (etaArg !== undefined) arg.eta = etaArg; if (m.sup !== m.supOrig) arg.supplier = m.sup;
+  } else if (m.type === 'eta') {
+    m.eta = (document.getElementById('m-eta') || {}).value || ''; m.unknown = !!(document.getElementById('m-unk') || {}).checked; m.reason = (document.getElementById('m-rsn') || {}).value || 'Неизвестно';
+    var e = m.unknown ? '' : (!m.eta ? 'Укажите дату или отметьте «Дата неизвестна»' : L.dateErr(m.eta, today())); if (e) { m.err = e; draw(); return; }
+    fn = 'appSetEta'; arg = { key: m.key, line_id: m.line_id, eta: m.unknown ? null : m.eta, reason: m.reason };
+  } else if (m.type === 'cancel') {
+    m.qty = (document.getElementById('m-qty') || {}).value || ''; m.rc = (document.getElementById('m-rc') || {}).value || 'supplier'; m.note = (document.getElementById('m-note') || {}).value || '';
+    var qe = L.qtyError(m.qty.trim(), m.left); if (qe) { m.err = qe; draw(); return; }
+    fn = 'appCancelRest'; arg = { key: m.key, line_id: m.line_id, qty: Number(m.qty), reason_code: m.rc, note: m.note };
+  } else if (m.type === 'pinset') {
+    var p1 = ((document.getElementById('m-pin1') || {}).value || '').trim(), p2 = ((document.getElementById('m-pin2') || {}).value || '').trim();
+    if (!/^\d{4}$/.test(p1)) { m.err = 'ПИН — ровно 4 цифры.'; draw(); return; } if (p1 !== p2) { m.err = 'ПИНы не совпадают. Введите ещё раз.'; draw(); return; }
+    fn = 'appPinSet'; arg = { pin: p1 };
+  } else if (m.type === 'delete') {
+    m.rc = (document.getElementById('m-rc') || {}).value || 'removed';
+    fn = 'appCancelRest'; arg = { key: m.key, line_id: m.line_id, qty: Number(m.left), reason_code: m.rc, note: '' };
+  } else if (m.type === 'ack') { fn = 'appAckCancelled'; arg = { key: m.key, line_id: m.line_id };
+  } else if (m.type === 'link') {
+    m.qty = (document.getElementById('m-qty') || {}).value || ''; m.order = (document.getElementById('m-ord') || {}).value || m.order;
+    var oo = m.it.orders.filter(function (o) { return o.code === m.order; })[0], le = L.qtyError(m.qty.trim(), Math.min(m.fl.free, oo ? oo.missing : 0)); if (le) { m.err = le; draw(); return; }
+    fn = 'appLinkFree'; arg = { key: m.key, line_id: m.fl.line_id, order_code: m.order, qty: Number(m.qty) };
+  } else if (m.type === 'arrived') { fn = 'appArrived'; arg = { key: m.key, order_code: m.card.order }; }
+  m.busy = true; m.err = ''; draw();
+  call(fn, arg).then(function (r) {
+    if (r && r.stale) { m.busy = false; m.err = r.message; draw(); return; }
+    var t = m.type; S.modal = null; S.home = null;
+    if (t === 'pause') S.toast = 'Пауза на 10 дней поставлена.' + (r && r.work ? (r.work.ok ? ' Записана и в «Товары».' : ' В «Товарах» записать не удалось: ' + r.work.why + '.') : ''); else if (t === 'edit') S.toast = r && r.unchanged ? 'Изменений не было.' : 'Закупка изменена.'; else if (t === 'cancel') S.toast = 'Записано. Нехватка пересчитана: проверьте «Нужно закупить».'; else if (t === 'delete') S.toast = 'Закупка удалена.'; else if (t === 'ack') S.toast = 'Оставлено на складе.'; else if (t === 'pinset') S.toast = 'ПИН сохранён. Вход по ПИН включён.'; else if (t === 'eta') S.toast = 'Дата сохранена.'; else if (t === 'link') S.toast = 'Привязано без новой закупки.'; else S.toast = 'Подтверждение записано.';
+    if (applyFresh(r && r.fresh)) draw(); else { draw(); loadView(S.view); if (S.view !== 'transit' && (t === 'cancel' || t === 'eta')) loadTransitQuiet(); }
+  }).catch(function (e) { m.busy = false; m.err = e.message; draw(); });
+}
+function loadTransitQuiet() { ask('appList', {}).then(function (d) { S.rows = d.rows; loaded('list'); }).catch(function () {  }); }
+function drawKeep() { var q = document.getElementById('aq'), pos = q ? q.selectionStart : 0; draw(); var q2 = document.getElementById('aq'); if (q2) { q2.focus(); try { q2.setSelectionRange(pos, pos); } catch (e) {  } } }
+function draw() {
+  var el = document.getElementById('app'), st = window.scrollY, a = document.activeElement, fid = a && a.id && /^(q|nq|aq|hq)$/.test(a.id) ? a.id : '', pos = fid ? a.selectionStart : 0;
+  var v = S.view, h;
+  if (v === 'auth') h = drawAuth(); else if (v === 'home') h = drawHome(); else if (v === 'need') h = drawNeed(); else if (v === 'buy') h = drawBuy(); else if (v === 'add') h = drawAdd();
+  else if (v === 'transit') h = drawList(); else if (v === 'review') h = drawReview(); else if (v === 'result') h = drawResult(); else if (v === 'attention') h = drawAtt(); else if (v === 'history') h = drawHist(); else if (v === 'report') h = drawReport(); else if (v === 'today') h = drawToday(); else h = drawHome();
+  if (S.toast) { h += '<div class="box ok" style="position:fixed;left:8px;right:8px;top:8px;z-index:30;margin:0" id="toast">' + esc(S.toast) + '</div>'; var tt = S.toast; S.toast = ''; setTimeout(function () { var t = document.getElementById('toast'); if (t) t.remove(); }, 3500); }
+  el.innerHTML = h + modalHtml();
+  if (v === 'transit') window.scrollTo(0, st);
+  if (fid) { var q = document.getElementById(fid); if (q) { q.focus(); try { q.setSelectionRange(pos, pos); } catch (e) {  } } }
+}
+function zoomClose() { var z = document.getElementById('zoom'); if (z) { z.parentNode.removeChild(z); document.body.style.overflow = ''; } }
+document.addEventListener('click', function (ev) {
+  if (ev.target.closest('#zoom')) { zoomClose(); return; }
+  var im = ev.target.closest('.th img'); if (!im) return;
+  ev.preventDefault(); ev.stopPropagation();
+  var d = document.createElement('div'); d.id = 'zoom'; d.setAttribute('role', 'dialog');
+  var big = document.createElement('img'); big.alt = ''; big.referrerPolicy = 'no-referrer'; big.src = im.src;
+  var x = document.createElement('button'); x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'Закрыть');
+  d.appendChild(big); d.appendChild(x); document.body.appendChild(d); document.body.style.overflow = 'hidden';
+}, true);
+document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') zoomClose(); });
+document.addEventListener('click', function (ev) {
+  var t = ev.target.closest('[data-act]'); if (!t) return; var act = t.getAttribute('data-act'), card = t.closest('[data-id]'), id = card ? card.getAttribute('data-id') : null, r = id && S.view === 'transit' ? byId()[id] : null;
+  var cardEl = t.closest('[data-cid]'), cid = cardEl ? cardEl.getAttribute('data-cid') : null, ac = cid && S.att ? S.att.cards.filter(function (x) { return x.id === cid; })[0] : null;
+  if (act === 'det') return;
+  if (act === 'tdone' || act === 'tlater' || act === 'tpause' || act === 'tbuy' || act === 'tcard') {
+    var trow = t.closest('[data-k]'); if (!trow) return; var tk = trow.getAttribute('data-k'), ts = trow.getAttribute('data-sku'), tr = S.tdy && S.tdy.kinds && S.tdy.kinds[tk] ? S.tdy.kinds[tk].rows.filter(function (x) { return x.id === ts; })[0] : null, tn = tr ? tr.name : ts;
+    if (act === 'tdone') todayMark(tk, ts, 'done', '', tn);
+    else if (act === 'tlater') todayMark(tk, ts, 'later', '', tn);
+    else if (act === 'tpause') { S.modal = { type: 'pause', kind: tk, sku: ts, name: tn, reason: '', busy: false, err: '', key: '' }; draw(); }
+    else if (act === 'tbuy') { S.add.q = ts; S.add.res = null; S.add.step = 'search'; S.add.autoPick = true; go('add'); addSearch(); }
+    else { S.modal = { type: 'card', kind: tk, sku: ts, name: tn, row: tr, data: null, err: '' }; draw(); var mm = S.modal; call('appCard', { sku: ts }).then(function (cd) { if (S.modal === mm) { mm.data = cd; draw(); fillPhotos([ts]); } }).catch(function (e) { if (S.modal === mm) { mm.err = e.message; draw(); } }); }
+    return;
+  }
+  if (act === 'tmore') { S.tdyExp[t.getAttribute('data-k')] = true; draw(); return; }
+  if (act === 'tundo' && S.tdyUndo) { var tu = S.tdyUndo; todayMark(tu.kind, tu.sku, 'undo', '', tu.name); return; }
+  if (act === 'trecv') { S.f = { bucket: 'all', supplier: '', q: t.getAttribute('data-pid') || '' }; go('transit'); return; }
+  if (act === 'nav') { S.stack = []; var nv = t.getAttribute('data-v'); S.view = nv; S.error = ''; S.modal = null; draw(); window.scrollTo(0, 0); loadView(nv); return; }
+  if (act === 'back') { back(); return; }
+  if (act === 'reauth') { fresh(); return; }
+  if (act === 'pinok') { pinLogin(); return; }
+  if (act === 'pinalt') { fresh(true); return; }
+  if (act === 'pinopen') { S.modal = { type: 'pinset', busy: false, err: '' }; draw(); return; }
+  if (act === 'reload') { loadView(S.view, true); return; }
+  if (act === 'catref') { catRefresh(); return; }
+  if (act === 'logout') { S.outAsk = true; draw(); return; }
+  if (act === 'logoutno') { S.outAsk = false; draw(); return; }
+  if (act === 'logoutok') { logout(); return; }
+  if (act === 'sync') { syncNow(); return; }
+  if (act === 'ext') { openUrl(t.getAttribute('data-u')); return; }
+  if (act === 'kaspicab') { openUrl(CAB_URL); return; }
+  if (act === 'resume') { resume(); return; }
+  if (act === 'qretry' || act === 'qask' || act === 'qdrop') { var qk = t.closest('[data-q]').getAttribute('data-q'); if (act === 'qdrop') qDrop(qk); else qPatch(qk, act === 'qask' ? { ask: 1 } : { err: '', ask: 0, tries: 0 }); qShow(); if (act === 'qretry') qRun(); return; }
+  if (act === 'rebuy') { rebuy(t.getAttribute('data-p'), t.getAttribute('data-l')); return; }
+  if (act === 'dropPend') { lsSet(null); S.pending = null; draw(); return; }
+  if (act === 'mclose') { S.modal = null; draw(); return; }
+  if (act === 'msave') { modalSave(); return; }
+  if (act === 'addopen') { addOpen(); return; }
+  if (act === 'buyopen') { openBuy(id); return; }
+  if (act === 'linkopen') { linkOpen(t.getAttribute('data-line')); return; }
+  if (act === 'buyreview') { buyReview(); return; }
+  if (act === 'buyback') { S.buy.step = 'form'; draw(); return; }
+  if (act === 'buysave') { buySave(); return; }
+  if (act === 'atog') { var A = S.add, it = A.res && A.res.items.filter(function (x) { return x.sku === id; })[0]; if (id in A.sel) delete A.sel[id]; else if (it) A.sel[id] = it; draw(); return; }
+  if (act === 'addclear') { S.add.sel = {}; draw(); return; }
+  if (act === 'addform') { addToForm(); return; }
+  if (act === 'addnew') { S.add.step = 'search'; S.add.result = null; draw(); return; }
+  if (act === 'amore') { S.add.step = 'search'; draw(); return; }
+  if (act === 'areview') { var c = addErr(); if (!c.invalid && !c.general.length) { S.add.step = 'review'; S.add.key = ''; S.add.netErr = ''; draw(); window.scrollTo(0, 0); } return; }
+  if (act === 'aback') { S.add.step = 'form'; draw(); return; }
+  if (act === 'asave') { addSave(); return; }
+  if (act === 'abatch' || act === 'adel') {
+    var rid = t.closest('[data-rid]').getAttribute('data-rid'), A2 = S.add, row = A2.rows.filter(function (x) { return x.id === rid; })[0]; if (!row) return;
+    if (act === 'abatch') { var nr = {}; Object.keys(row).forEach(function (k) { nr[k] = row[k]; }); nr.id = L.newKey('r'); nr.batch = true; nr.qty = '1'; A2.rows.splice(A2.rows.indexOf(row) + 1, 0, nr); }
+    else { A2.rows.splice(A2.rows.indexOf(row), 1); if (!A2.rows.some(function (x) { return x.sku === row.sku; })) delete A2.sel[row.sku]; }
+    draw(); return;
+  }
+  if (act === 'dmove' && S.review) { var sk = t.getAttribute('data-sku'), cd = t.getAttribute('data-code'), dr = Number(t.getAttribute('data-dir')), pp = (S.review.pv || []).filter(function (x) { return x.sku === sk; })[0]; if (pp) { var base = (S.review.dist[sk] && S.review.dist[sk].length ? S.review.dist[sk] : pp.order_codes).slice(), ix = base.indexOf(cd), jx = ix + dr; if (ix >= 0 && jx >= 0 && jx < base.length) { var tmp = base[ix]; base[ix] = base[jx]; base[jx] = tmp; S.review.dist[sk] = base; refreshPv(); } } return; }
+  if (act === 'dreset' && S.review) { var sk2 = t.getAttribute('data-sku'), pp2 = (S.review.pv || []).filter(function (x) { return x.sku === sk2; })[0]; if (pp2 && pp2.manual && !(S.review.dist[sk2] && S.review.dist[sk2].length)) S.review.dist[sk2] = []; else delete S.review.dist[sk2]; if (pp2 && pp2.manual) S.review.dist[sk2] = []; refreshPv(); return; }
+  if (act === 'editopen' && r) { S.modal = editFromRow(r); draw(); return; }
+  if (act === 'etaopen' && r) { S.modal = modalFromRow('eta', r); draw(); return; }
+  if (act === 'cancelopen' && r) { S.modal = modalFromRow('cancel', r); draw(); return; }
+  if (act === 'delopen' && r) { S.modal = modalFromRow('delete', r); S.modal.rc = 'removed'; draw(); return; }
+  if (act === 'ackopen' && r) { S.modal = modalFromRow('ack', r); draw(); return; }
+  if (ac) {
+    var line = ac.line_id ? byIdAny(ac.line_id) : null, base = line || { line_id: ac.line_id, name: ac.name, supplier: ac.supplier, purchase_id: ac.purchase_id, left: ac.left || ac.qty };
+    if (act === 'atteta') { S.modal = modalFromRow('eta', base); draw(); return; }
+    if (act === 'attcancel') { S.modal = modalFromRow('cancel', base); draw(); return; }
+    if (act === 'attrecv') { S.sel[ac.line_id] = ac.left; S.stack = ['home']; S.view = 'transit'; draw(); loadTransit(true); return; }
+    if (act === 'attpurch') { S.stack = ['home']; S.hist = null; S.view = 'transit'; S.f = { bucket: 'all', supplier: '', q: ac.purchase_id || '' }; draw(); loadTransit(true); return; }
+    if (act === 'attarrived') { S.modal = { type: 'arrived', card: ac, busy: false, err: '', key: L.newKey('ar') }; draw(); return; }
+  }
+  if (act === 'tog' && r) { if (id in S.sel) delete S.sel[id]; else S.sel[id] = r.left; draw(); }
+  else if (act === 'inc' && r) { S.sel[id] = clampInt(Number(S.sel[id]) + 1, r.left); draw(); }
+  else if (act === 'dec' && r) { S.sel[id] = clampInt(Number(S.sel[id]) - 1, r.left); draw(); }
+  else if (act === 'all' && r) { S.sel[id] = r.left; draw(); }
+  else if (act === 'bk') { S.f.bucket = t.getAttribute('data-v'); S.shown = PAGE; draw(); }
+  else if (act === 'more') { S.shown += PAGE; draw(); }
+  else if (act === 'selall') { L.selectAllPlan(S.rows, S.f, S.sel).add.forEach(function (x) { S.sel[x.line_id] = x.left; }); draw(); }
+  else if (act === 'clear') { S.sel = {}; draw(); }
+  else if (act === 'review') { var tt = L.totals(S.sel, byId()); if (tt.positions && !tt.invalid) startReview(); }
+  else if (act === 'back2') { S.view = 'transit'; S.review = null; draw(); }
+  else if (act === 'confirm') { if (S.review && !S.review.busy) sendReceive(S.review); }
+  else if (act === 'retryBad') {
+    S.sel = {}; var by = byId(); S.result.results.forEach(function (x) { if (x.status === 'ok' || x.status === 'already') return; var rr = by[x.line_id]; if (rr && rr.left > 0) S.sel[x.line_id] = Math.min(x.qty, rr.left); });
+    S.view = 'transit'; S.f = { bucket: 'all', supplier: '', q: '' }; draw();
+  }
+  else if (act === 'newrec') { S.view = 'transit'; S.result = null; draw(); }
+});
+function byIdAny(lineId) { return byId()[lineId] || null; }
+function clampInt(n, left) { n = Math.floor(Number(n) || 0); return Math.max(1, Math.min(left, n)); }
+document.addEventListener('input', function (ev) {
+  var t = ev.target;
+  if (t.id === 'q') { S.f.q = t.value; S.shown = PAGE; draw(); return; }
+  if (t.id === 'nq') { S.needQ = t.value; draw(); return; }
+  if (t.id === 'hq') { S.histQ = t.value; clearTimeout(addT); addT = setTimeout(loadHist, 350); return; }
+  if (t.id === 'aq') { S.add.q = t.value; clearTimeout(addT); addT = setTimeout(addSearch, SNAP ? 120 : 350); return; }
+  if (S.view === 'buy' && S.buy && S.buy.step === 'form') {
+    if (t.id === 'bq') { S.buy.qty = t.value; schedulePv(); updBuy(); var e1 = document.getElementById('e-qty'); if (e1) e1.textContent = L.numErr(t.value, 'количество', true); }
+    else if (t.id === 'bp') { S.buy.price = t.value; updBuy(); var e2 = document.getElementById('e-price'); if (e2) e2.textContent = L.numErr(t.value, 'цену'); }
+    else if (t.id === 'oth') { S.buy.other = t.value; updBuy(); }
+    else if (t.id === 'be') { S.buy.eta = t.value; updBuy(); var e3 = document.getElementById('e-eta'); if (e3) e3.textContent = L.dateErr(t.value, today()); }
+    return;
+  }
+  if (t.id === 'rdate' && S.review) { S.review.date = t.value; var e4 = document.getElementById('e-rdate'); if (e4) e4.textContent = t.value > today() ? 'Дата не может быть в будущем' : (L.isoOk(t.value) ? '' : 'Неверная дата'); var cb = document.querySelector('[data-act="confirm"]'); if (cb) cb.disabled = !L.isoOk(t.value) || t.value > today(); return; }
+  if (S.view === 'add' && S.add.step === 'form') {
+    if (t.id === 'aoth') { S.add.other = t.value; updAdd(); return; } if (t.id === 'aeta') { S.add.eta = t.value; updAdd(); return; }
+    var f = t.getAttribute && t.getAttribute('data-f'), card = t.closest && t.closest('[data-rid]');
+    if (f && card) { var row = S.add.rows.filter(function (x) { return x.id === card.getAttribute('data-rid'); })[0]; if (row) { row[f] = t.type === 'checkbox' ? t.checked : t.value; updAdd(); } }
+    return;
+  }
+  if (t.getAttribute && t.getAttribute('data-act') === 'inp') { var c2 = t.closest('[data-id]'), id = c2.getAttribute('data-id'); S.sel[id] = t.value; var r = byId()[id], err = L.recvError(t.value), xt = err ? 0 : L.extraOf(t.value, r.left); c2.classList.toggle('err', !!err); var m = c2.querySelector('.msg'), txt = err || (xt ? '⚠ Больше заказанного на ' + xt + ' шт.: на следующем шаге нужно подтвердить лишний товар' : ''); if (txt) { if (!m) { m = document.createElement('div'); m.className = 'msg'; c2.appendChild(m); } m.textContent = txt; m.style.color = err ? '' : 'var(--warn)'; } else if (m) m.remove(); updateBar(); }
+});
+document.addEventListener('toggle', function (ev) { var d = ev.target; if (d && d.getAttribute && d.getAttribute('data-act') === 'det') { var c = d.closest('[data-id]'); if (c) S.open[c.getAttribute('data-id')] = d.open; } }, true);
+document.addEventListener('input', function (ev) { var t = ev.target; if (t && t.id === 'pin-in') { t.value = String(t.value).replace(/\D/g, '').slice(0, 4); if (t.value.length === 4) pinLogin(); } });
+document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && ev.target && ev.target.id === 'pin-in') pinLogin(); });
+document.addEventListener('change', function (ev) {
+  var t = ev.target;
+  if (t.id === 'sup') { S.f.supplier = t.value; S.shown = PAGE; draw(); return; }
+  if (t.id === 'm-unk' && S.modal && S.modal.type === 'edit') { var me = document.getElementById('m-eta'); if (me) me.disabled = t.checked; return; }
+  if (t.id === 'rxok' && S.review) { S.review.extraOk = t.checked; var cb2 = document.querySelector('[data-act="confirm"]'); if (cb2) cb2.disabled = !!(S.review.busy || S.review.date > today() || !t.checked); return; }
+  if (t.name === 'sup' && S.buy) { S.buy.supplier = t.value; var ob = document.getElementById('othbox'); if (ob) ob.classList.toggle('hide', t.value !== 'Другой'); updBuy(); return; }
+  if (t.id === 'bu' && S.buy) { S.buy.unknown = t.checked; var be = document.getElementById('be'); if (be) be.disabled = t.checked; var ee = document.getElementById('e-eta'); if (ee) ee.textContent = buyErrs().eta || buyErrs().general; updBuy(); return; }
+  if (t.name === 'asup') { S.add.supplier = t.value; var ab = document.getElementById('aothbox'); if (ab) ab.classList.toggle('hide', t.value !== 'Другой'); updAdd(); return; }
+  if (t.id === 'aunk') { S.add.unknown = t.checked; var ae = document.getElementById('aeta'); if (ae) ae.disabled = t.checked; draw(); return; }
+});
+function updateBar() { var t = L.totals(S.sel, byId()), sum = document.querySelector('.bar .sum'), b = document.querySelector('[data-act="review"]'); if (sum) sum.innerHTML = t.positions ? 'Выбрано <b>' + t.positions + '</b> поз., <b>' + t.pieces + '</b> шт.' + (t.invalid ? '<div class="msg">Исправьте количество: ' + t.invalid + '</div>' : '') : 'Ничего не выбрано'; if (b) b.disabled = !(t.positions && !t.invalid); }
+function tgReady() {
+  TG = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null; if (!TG) return; try { TG.ready(); TG.expand(); } catch (e) {  }
+  var i = document.getElementById('pin-in'); if (TG.initData && S.view === 'auth' && S.auth.state === 'pin' && !S.auth.busy && !S.signBad && !(i && i.value)) fresh();
+}
+if (TG) tgReady();
+if (!window.__NO_AUTOLOAD) begin();
+</script>
+</body>
+</html>
